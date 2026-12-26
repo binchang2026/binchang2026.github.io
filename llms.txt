@@ -1,0 +1,13 @@
+# Free factory tools by Bin Chang
+
+> Free web tools and open-data pages about factories: Taiwan supplier checks, export prices per kilo, shop-floor calculators, newly registered factories, old database files, payout matching. English and Traditional Chinese.
+
+- [Factory Check](https://binchang2026.github.io/taiwan-factory-check/): Type a Taiwan tax ID or a company name and see if it is a registered factory, and what it makes.
+- [Export per Kilo](https://binchang2026.github.io/export-per-kilo/en/): Euros per kilo in the EU, Taiwan next to China, month by month.
+- [Factory Abacus](https://binchang2026.github.io/factory-abacus/en/): Slide in your numbers. The answer moves as you go.
+- [New Factory Radar](https://binchang2026.github.io/new-factory-radar/): Factories newly registered in Taiwan last month, by city and by trade. Pages are in Chinese.
+- [Sheet vs Floor](https://binchang2026.github.io/sheet-vs-floor/): Simulates the line, so you see what the spreadsheet leaves out.
+- [Open Old Files](https://binchang2026.github.io/open-old-files/): Opens in your browser. The file is never uploaded.
+- [Payout Match](https://binchang2026.github.io/work-samples/payout-match.html): Drop in orders and payouts. It lists what is missing.
+
+Every page: https://binchang2026.github.io/tools.html (English), https://binchang2026.github.io/zh-tools.html (Chinese)

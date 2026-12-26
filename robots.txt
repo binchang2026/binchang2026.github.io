@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://binchang2026.github.io/sitemap.xml
+Sitemap: https://binchang2026.github.io/taiwan-factory-check/sitemap.xml
+Sitemap: https://binchang2026.github.io/export-per-kilo/sitemap.xml
+Sitemap: https://binchang2026.github.io/factory-abacus/sitemap.xml
+Sitemap: https://binchang2026.github.io/new-factory-radar/sitemap.xml
+Sitemap: https://binchang2026.github.io/sheet-vs-floor/sitemap.xml
+Sitemap: https://binchang2026.github.io/open-old-files/sitemap.xml
+Sitemap: https://binchang2026.github.io/work-samples/sitemap.xml

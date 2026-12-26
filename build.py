@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""主網址根目錄的入口站：python3 build.py 產生 index.html、zh.html、tools.html、zh-tools.html、robots.txt、sitemap.xml、llms.txt。
+robots.txt 只有放在主網址根目錄才有效，所以七個站的網站地圖都在這裡報給搜尋引擎。頁面清單在 pages.py。"""
+import datetime, hashlib, html, json, os
+import pages
+cards = __import__('cards') if os.path.exists('cards.py') else None   # 刷卡頁：cards.py 和 src/card.* 放進來才會產生
+U = pages.U; N = json.load(open('src/names.json', encoding='utf-8')); E = lambda s: html.escape(str(s), quote=True)
+DAY = os.environ.get('DAY') or (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).strftime('%Y-%m-%d')
+CSS = open('src/style.css', encoding='utf-8').read(); JS = open('src/app.js', encoding='utf-8').read(); AUTHOR = 'https://opsprooflab.github.io/author.html'
+KEY = '4d1f0c7a9b2e4863a5c7e1f09d3b6a28'; SUB = ['taiwan-factory-check', 'export-per-kilo', 'factory-abacus', 'new-factory-radar', 'sheet-vs-floor', 'open-old-files', 'work-samples']
+SN = {'e': dict(check='Check', kilo='Prices', abacus='Calc', radar='New', floor='Floor', old='Files', pay='Payout'), 'z': dict(check='查廠', kilo='行情', abacus='計算', radar='新廠', floor='現場', old='舊檔', pay='對帳')}
+LISTS = {l: pages.lists(l, **N) for l in 'ez'}
+# 形跡板上的工具：外形（影子和工具共用）、工具上的細節
+ICON = {
+    'check': ('M50 8a40 40 0 1 0 22 73l25 27a9 9 0 0 0 13-12L84 70A40 40 0 0 0 50 8z', '<circle class="d" cx="50" cy="48" r="27"/><path d="M37 48l10 10 17-20" fill="none" stroke="#F6B800" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'),
+    'kilo': ('M60 6a19 19 0 0 0-15 31H31a7 7 0 0 0-7 5L10 104a8 8 0 0 0 8 10h84a8 8 0 0 0 8-10L96 42a7 7 0 0 0-7-5H75A19 19 0 0 0 60 6z', '<circle class="d" cx="60" cy="25" r="8.500"/><text class="d" x="60" y="92" text-anchor="middle" font-size="40" font-weight="900" font-family="Inter,Arial,sans-serif">kg</text>'),
+    'abacus': ('M12 14h96a7 7 0 0 1 7 7v78a7 7 0 0 1-7 7H12a7 7 0 0 1-7-7V21a7 7 0 0 1 7-7z', '<path class="d" d="M14 23h92v17H14zM14 47h92v50H14z"/>' + ''.join(f'<path d="M{x} 23v74" stroke="#fff" stroke-width="2.500"/>' for x in (28, 49, 71, 92)) + ''.join(f'<path d="M{x-9} {y}l4-5h10l4 5-4 5h-10z" fill="#F6B800"/>' for x, ys in ((28, (30, 91, 80, 69)), (49, (34, 91, 80, 53)), (71, (30, 91, 53, 64)), (92, (34, 91, 80, 69))) for y in ys)),
+    'radar': ('M8 112V58l28-20v20l28-20v20l14-10V10h22v38l12-1v65z', '<path class="d" d="M20 74h15v13H20zM45 74h15v13H45zM70 74h15v13H70zM45 96h15v16H45zM84 18h10v7H84z"/>'),
+    'floor': ('M50 4h20v12a49 49 0 0 1 22 10l7-7 9 9-7 7A49 49 0 1 1 50 16z', '<circle class="d" cx="60" cy="65" r="37"/><path d="M60 65V37A28 28 0 0 1 86 75z" fill="#F6B800"/><circle cx="60" cy="65" r="6" fill="#fff"/>'),
+    'old': ('M14 8h76l22 22v76a7 7 0 0 1-7 7H15a7 7 0 0 1-7-7V15a7 7 0 0 1 6-7z', '<path class="d" d="M32 8h46v32H32zM24 62h72v51H24z"/><path d="M62 14h10v20H62z" fill="#fff"/><path d="M34 76h52M34 90h52M34 104h30" stroke="#F6B800" stroke-width="6"/>'),
+    'pay': ('M20 6h80v106l-13-9-13 9-14-9-14 9-13-9-13 9z', '<path class="l" d="M34 26h52M34 42h34"/><circle class="d" cx="60" cy="73" r="19"/><path d="M50 73l8 8 13-15" fill="none" stroke="#F6B800" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'),
+    'ask': ('M16 10h88a9 9 0 0 1 9 9v58a9 9 0 0 1-9 9H62l-26 26V86H16a9 9 0 0 1-9-9V19a9 9 0 0 1 9-9z', '<circle class="d" cx="36" cy="48" r="8"/><circle class="d" cx="60" cy="48" r="8"/><circle class="d" cx="84" cy="48" r="8"/>')}
+svg = lambda k: f'<svg viewBox="-4 -4 128 128" aria-hidden="true"><path class="sh" d="{ICON[k][0]}"/><g class="tp"><path d="{ICON[k][0]}"/>{ICON[k][1]}</g></svg>'
+T = {
+    'e': {'lang': 'en', 'home': '', 'tools': 'tools.html', 'title': 'Free Factory Tools and Taiwan Supplier Data | Bin Chang', 'desc': 'Check a Taiwan supplier, see export prices per kilo, calculate takt time, OEE and line balance, open old DBF files. Free, no account.', 'h1': 'Hang on. There’s a tool for that.',
+          'find': 'What do you need?', 'ph': 'Try: screws, OEE, DBF, Taichung', 'all': 'See every page', 'who': 'Bin Chang', 'other': '中文', 'back': '← Board', 'th': 'Every tool, every page', 'ttitle': 'All Free Factory Tools and Data Pages | Bin Chang', 'tdesc': 'Every page on one board: Taiwan supplier checks, export prices, factory calculators, new factories, old database files, payout matching.',
+          'n': [('100,000+', 'factories'), ('44', 'products priced'), ('30+', 'calculators')], 'open': 'Open', 'ask': ('Ask Bin', 'Can’t find it? Send one line'), 'askq': 'Not on the board?', 'askb': 'Ask Bin', 'asku': ['Free to use, no account', 'No ads, nothing to install', 'Made by a factory engineer'],
+          'k': {'check': ('Factory Check', 'Is it a real factory?', 'Type a Taiwan tax ID or a company name and see if it is a registered factory, and what it makes.'), 'kilo': ('Export per Kilo', 'What Taiwan goods sell for', 'Euros per kilo in the EU, Taiwan next to China, month by month.'), 'abacus': ('Factory Abacus', 'Takt, OEE, line balance', 'Slide in your numbers. The answer moves as you go.'),
+                'radar': ('New Factory Radar', 'Who just opened (in Chinese)', 'Factories newly registered in Taiwan last month, by city and by trade. Pages are in Chinese.'), 'floor': ('Sheet vs Floor', 'Why the plan and the floor differ', 'Simulates the line, so you see what the spreadsheet leaves out.'), 'old': ('Open Old Files', 'DBF, Access, Paradox', 'Opens in your browser. The file is never uploaded.'), 'pay': ('Payout Match', 'Orders you were never paid for', 'Drop in orders and payouts. It lists what is missing.')},
+          'tx': {'l': 'en', 't': 'Ask Bin', 'n': 'What are you trying to find or work out?', 'tp': 'e.g. a Taiwan factory that makes M8 stainless bolts', 'c': 'How do I reply?', 'cp': 'Email, WhatsApp or LINE', 'b': 'Send', 'k': 'Only used to reply to you.', 'ok': 'Sent. Bin reads every message himself.', 'er': 'It didn’t send. Check your connection and try again.', 'x': 'Close', 'no': 'Ask Bin about “{q}”', 'pre': 'I was looking for: {q}', 'pg': 'Page'}},
+    'z': {'lang': 'zh-Hant-TW', 'home': 'zh.html', 'tools': 'zh-tools.html', 'title': '工廠免費工具：查台灣工廠、出口行情、工時計算、舊檔打開｜Bin Chang', 'desc': '查一家台灣公司是不是工廠、看出口一公斤賣多少、算節拍和 OEE、打開舊的 DBF 檔。免費，不用註冊。', 'h1': '缺哪一支工具？這裡拿',
+          'find': '你要找什麼、算什麼？', 'ph': '螺絲、OEE、DBF、台中', 'all': '看全部頁面', 'who': 'Bin Chang', 'other': 'English', 'back': '← 工具板', 'th': '全部工具，一頁一頁列好', 'ttitle': '全部免費工廠工具與資料頁｜Bin Chang', 'tdesc': '全部頁面一次看：查台灣工廠、出口行情、工廠計算、新登記工廠、舊資料庫檔、撥款對帳。',
+          'n': [('10 萬+', '家工廠'), ('44', '種產品行情'), ('30+', '個計算')], 'open': '打開', 'ask': ('問 Bin', '找不到？留一句話'), 'askq': '板子上沒有？', 'askb': '問 Bin', 'asku': ['免費，不用註冊', '沒有廣告，不用安裝', '做過工廠的人做的'],
+          'k': {'check': ('查工廠', '是工廠還是貿易商（英文）', '打統編或公司名，看它是不是登記工廠、做什麼。頁面是英文，可以直接傳給國外客人。'), 'kilo': ('出口一公斤', '台灣貨在歐洲賣多少', '一公斤幾歐元，台灣和中國放在一起比，每個月更新。'), 'abacus': ('工廠算盤', '節拍、稼動率、平衡率', '把數字撥進去，答案馬上跟著動。'),
+                'radar': ('新工廠雷達', '上個月誰剛開工廠', '上個月全台新登記的工廠，依縣市和行業查。'), 'floor': ('表單對現場', '為什麼算的和做的不一樣', '把產線跑一遍給你看，表格漏掉的都在這。'), 'old': ('打開舊檔', 'DBF、Access、Paradox', '在你的瀏覽器裡打開，檔案不會上傳。'), 'pay': ('撥款對帳', '哪幾張訂單沒收到錢', '把訂單和撥款檔放進來，少的那幾筆會列出來。')},
+          'tx': {'l': 'zh', 't': '問 Bin', 'n': '想找什麼、算什麼？', 'tp': '例：想找做 M8 白鐵螺絲的工廠', 'c': '怎麼回你？', 'cp': '信箱、LINE 或電話', 'b': '送出', 'k': '只用來回覆你，不寄廣告。', 'ok': '收到了，Bin 會自己看。', 'er': '沒送出去，請檢查網路再按一次。', 'x': '關閉', 'no': '問 Bin：「{q}」', 'pre': '我在找：{q}', 'pg': '第'}}}
+VC = "<script>(function(){try{var S='hub',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})}).catch(function(){})}catch(e){}})()</script>"
+ME = {'@type': 'Person', 'name': 'Bin Chang', 'url': AUTHOR}
+
+
+def head(l, title, desc, path, other, ld, cls=''):
+    t = T[l]; en, zh = (path, other) if l == 'e' else (other, path)
+    return f'''<!DOCTYPE html>
+<html lang="{t['lang']}"{cls}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{U}{path}"><link rel="alternate" hreflang="en" href="{U}{en}"><link rel="alternate" hreflang="zh-Hant" href="{U}{zh}"><link rel="alternate" hreflang="x-default" href="{U}{en}"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="theme-color" content="#F6B800">
+<meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{U}{path}"><meta property="og:image" content="{U}og.png"><meta name="twitter:card" content="summary_large_image">
+<style>{CSS}</style><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('</', '<' + chr(92) + '/')}</script></head>'''
+
+
+def tail(l, ix=None):
+    x = dict(T[l]['tx']);
+    if ix is not None: x['ix'] = ix
+    return f'<script>window.TX={json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<" + chr(92) + "/")};</script><script>{JS}</script>{VC}</body></html>\n'
+
+
+# 搜尋用的別名：使用者會打、但頁名沒有的字
+ALIAS = {'card-fees-vs-profit': 'swipe fee merchant discount interchange stripe square processing rate restaurant', 'zh-card-fees-vs-profit': '刷卡機 費率 收單 綠界 藍新 信用卡 手續費 淨利 餐廳 店家', 'safety-stock': 'excel 範本 template 下單點 reorder point','fasteners': 'bolt nut fastener 扣件 螺帽 螺栓', 'screws-metal-goods': 'bolt nut fastener 扣件 螺帽 螺栓', 'machine-utilization': '可動率 uptime 嫁動率', 'line-balance': '線平衡 bottleneck 瓶頸', 'takt-time': 'tt cycle time 週期時間', 'oee': '稼動率 excel 範本 template', 'standard-time': '工時表 寬放 allowance excel 範本 template time study', 'upph': 'uph 人均產值', 'hourly-board': '生產日報表 看板 daily report excel 範本 template', 'kanban': '看板', 'layout': '動線 搬運 配置圖', 'factory-registration': '工廠登記證', 'special-factory': '特登 雙金 營運管理金 納管輔導金 農地工廠 未登記工廠 期限', 'taiwan-vat-number': 'vat ubn tax id 統編 統一編號', 'how-to-check': 'scam fake supplier 詐騙 真假', 'factory-audit-checklist': '稽核 audit', 'aql-calculator': '驗貨 inspection sampling', 'factory-inspection-cost': 'price quote audit fee deposit 驗廠 費用 訂金', 'us-tariff': '301 232 關稅 duty', 'eu-cbam': '碳費 carbon', 'cbam-default-values': 'cbam default value 7318 bolt nut washer china india vietnam 預設值 碳關稅 碳費 螺栓 螺帽 墊圈', 'taiwan-dollar-price': 'exchange rate currency fx usd twd price increase discount supplier 台幣貶值 台幣升值 匯損 匯差 客戶要降價 客戶砍價 漲價通知 英文信 報價 美元', 'dbf': 'foxpro dbase clipper', 'zh-dbf': 'foxpro dbase clipper 舊檔', 'mdb': 'access', 'zh-mdb': 'access', 'payout-match': 'stripe shopify paypal reconcile', 'zh-payout-match': 'stripe shopify 金流 對帳 綠界', 'changeover': 'smed setup 換模 換線 excel 範本 template', 'scrap-allowance': '報廢 不良率 投料', 'machine-hour-rate': '加工費 報價 quote', 'inventory-carrying-cost': '持有成本 存貨 利息 倉租 holding cost storage', 'downtime-cost': '停機 故障 損失 breakdown stoppage machine down', 'capacity': '產能', 'capacity-load': '負荷率 排程 加班 外包 overtime outsource capacity planning excel 範本 template'}
+
+
+def index(l):
+    out = []; seen = set()
+    for k, (h, L) in LISTS[l].items():
+        nm = T[l]['k'][k][0]; out.append([nm, h, T[l]['k'][k][1], ''])
+        for u, n, g in L:
+            if u in seen: continue
+            seen.add(u); out.append([n, u, nm, ALIAS.get(u.split('/')[-1][:-5], '')])
+    return out
+
+
+def home(l):
+    t = T[l]; o = T['z' if l == 'e' else 'e']; ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'WebSite', 'name': 'Bin Chang factory tools', 'url': U, 'author': ME}, {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': t['k'][k][0], 'url': U + LISTS[l][k][0]} for i, k in enumerate(LISTS[l])]}]}
+    tiles = ''.join(f'<a class="t" href="{LISTS[l][k][0]}">{svg(k)}<div><b>{E(t["k"][k][0])}</b><span>{E(t["k"][k][1])}</span></div></a>' for k in LISTS[l]) + f'<button type="button" class="t" data-talk>{svg("ask")}<div><b>{E(t["ask"][0])}</b><span>{E(t["ask"][1])}</span></div></button>'
+    return head(l, t['title'], t['desc'], t['home'], o['home'], ld) + f'''
+<body><div class="pg home"><header class="hd"><h1>{E(t['h1'])}</h1><div class="fi"><label for="q">{E(t['find'])}</label><input id="q" type="search" autocomplete="off" placeholder="{E(t['ph'])}" aria-label="{E(t['find'])}"><div class="hit" id="hit" hidden></div></div></header>
+<main class="bd">{tiles}</main>
+<footer class="ft"><div class="n">{''.join(f'<span><b>{a}</b>{b}</span>' for a, b in t['n'])}</div><a class="all" href="{t['tools']}">{E(t['all'])}</a><a class="ab" href="{AUTHOR}" rel="author noopener">{t['who']}</a><a href="{o['home'] or './'}" hreflang="{o['lang'][:7]}">{o['who'] and t['other']}</a></footer></div>
+''' + tail(l, index(l))
+
+
+def tools(l):
+    t = T[l]; o = T['z' if l == 'e' else 'e']; ks = list(LISTS[l]); ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': t['ttitle'], 'url': U + t['tools'], 'author': ME, 'isPartOf': {'@type': 'WebSite', 'url': U, 'name': 'Bin Chang factory tools'}}
+    return head(l, t['ttitle'], t['tdesc'], t['tools'], o['tools'], ld, ' class="no"') + f'''
+<body><div class="pg list"><header class="z1"><a class="bk" href="{t['home'] or './'}">{E(t['back'])}</a><h1>{E(t['th'])}</h1></header>
+<nav class="z2">{''.join(f'<a href="#{k}" data-k="{k}">{svg(k)}<span class="ln">{E(t["k"][k][0])}</span><span class="sn">{SN[l][k]}</span></a>' for k in ks)}</nav>
+<section class="z3">{''.join(f'<h2 data-p="{k}">{E(t["k"][k][1])}</h2><p data-p="{k}">{E(t["k"][k][2])}</p><div class="ic" data-p="{k}">{svg(k)}</div><a class="go" data-p="{k}" href="{LISTS[l][k][0]}"><span>{E(t["open"])}</span><span>→</span></a>' for k in ks)}</section>
+<main class="z4">{''.join(f'<div class="ls" data-k="{k}">' + ''.join(f'<a class="g{g}" href="{u}">{E(n)}</a>' for u, n, g in LISTS[l][k][1]) + '</div>' for k in ks)}<div class="pn" hidden></div></main>
+<aside class="z5"><h2>{E(t['askq'])}</h2><ul>{''.join(f'<li>{E(x)}</li>' for x in t['asku'])}</ul><div class="ic">{svg("ask")}</div><button type="button" class="go" data-talk><span>{E(t['askb'])}</span><span>→</span></button></aside>
+<footer class="ft"><button type="button" data-talk>{E(t['askb'])}</button><a href="{AUTHOR}" rel="author noopener">{t['who']}</a><a href="{o['tools']}" hreflang="{o['lang'][:7]}">{t['other']}</a></footer></div>
+''' + tail(l)
+
+
+W = lambda f, s: open(f, 'w', encoding='utf-8').write(s)
+if __name__ == '__main__':
+    own = ['', 'zh.html', 'tools.html', 'zh-tools.html'] + ([cards.EN, cards.ZH] if cards else [])
+    W('index.html', home('e')); W('zh.html', home('z')); W('tools.html', tools('e')); W('zh-tools.html', tools('z'))
+    if cards: import sys; B = sys.modules[__name__]; W(cards.EN, cards.page('e', B)); W(cards.ZH, cards.page('z', B))
+    W('robots.txt', 'User-agent: *\nAllow: /\n\n' + ''.join(f'Sitemap: {U}{s}sitemap.xml\n' for s in [''] + [x + '/' for x in SUB]))
+    W('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{U}{p}</loc><lastmod>{DAY}</lastmod></url>' for p in own) + '</urlset>\n')
+    W(KEY + '.txt', KEY); W('.nojekyll', '')
+    W('icon.svg', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -14 148 148"><rect x="-14" y="-14" width="148" height="148" rx="26" fill="#F6B800"/><path d="{ICON["check"][0]}" fill="#14110A"/><circle cx="50" cy="48" r="25" fill="#fff"/></svg>')
+    W('llms.txt', '# Free factory tools by Bin Chang\n\n> Free web tools and open-data pages about factories: Taiwan supplier checks, export prices per kilo, shop-floor calculators, newly registered factories, old database files, payout matching. English and Traditional Chinese.\n\n' + '\n'.join(f'- [{T["e"]["k"][k][0]}]({U}{LISTS["e"][k][0]}): {T["e"]["k"][k][2]}' for k in LISTS['e']) + (f'\n- [Card fees as a share of profit]({U}{cards.EN}): how much card fees take for every $100 of net profit, and what a lower rate is worth a year. Chinese: {U}{cards.ZH}' if cards else '') + f'\n\nEvery page: {U}tools.html (English), {U}zh-tools.html (Chinese)\n')
+    print('pages', {l: sum(len(v[1]) for v in LISTS[l].values()) for l in 'ez'}, [os.path.getsize(f) for f in ('index.html', 'zh.html', 'tools.html', 'zh-tools.html')])
