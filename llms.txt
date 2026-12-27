@@ -8,7 +8,7 @@
 - [Taiwan registered factories, JSON](https://binchang2026.github.io/taiwan-factory-check/api/v1/index.json): Every factory in operation in Taiwan, by company tax ID, by product and by city.
 - [Newly registered factories in Taiwan, JSON](https://binchang2026.github.io/new-factory-radar/api/v1/index.json): Every factory registered in the last 12 full months, with date, city, industry and products.
 - [Export per Kilo, JSON](https://binchang2026.github.io/export-per-kilo/api/v1/index.json): What the EU pays per kilo for 44 product groups from Taiwan, China and six other countries. EU carbon cost with default values. US duty rule for Taiwan.
-- [taiwan-factory, tool package](https://binchang2026.github.io/taiwan-factory-check/agent/README.md): Check a Taiwan supplier by tax ID or name, see where a product is made, list new factories. Says what to ask next.
+- [taiwan-factory, tool package](https://binchang2026.github.io/taiwan-factory-check/agent/README.md): Check a Taiwan supplier by tax ID or name, see where a product is made, list new factories and new exporters. Says what to ask next.
 
 ## Pages for people
 

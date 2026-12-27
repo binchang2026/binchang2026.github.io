@@ -14,7 +14,8 @@
    "answers": [
     "Does this Taiwan supplier have a registered factory?",
     "What is it registered to make, and since when?",
-    "Where in Taiwan is this product made?"
+    "Where in Taiwan is this product made?",
+    "Which companies just registered to export?"
    ],
    "start": "https://binchang2026.github.io/taiwan-factory-check/api/v1/index.json",
    "openapi": "https://binchang2026.github.io/taiwan-factory-check/api/v1/openapi.json",
@@ -71,7 +72,7 @@
  "packages": [
   {
    "name": "taiwan-factory",
-   "what": "Check a Taiwan supplier by tax ID or name, see where a product is made, list new factories. Says what to ask next.",
+   "what": "Check a Taiwan supplier by tax ID or name, see where a product is made, list new factories and new exporters. Says what to ask next.",
    "type": "MCP server over stdio, or one call at a time from the command line",
    "needs": "Node 18 or newer, no packages. Reads the public data above",
    "price": "free",
@@ -82,7 +83,8 @@
     "check_supplier",
     "find_company",
     "where_is_it_made",
-    "new_factories"
+    "new_factories",
+    "new_exporters"
    ],
    "for_people": "https://binchang2026.github.io/taiwan-factory-check/"
   }
