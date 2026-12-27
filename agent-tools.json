@@ -72,7 +72,7 @@
  "packages": [
   {
    "name": "taiwan-factory",
-   "what": "Check a Taiwan supplier by tax ID or name, see where a product is made, list new factories and new exporters. Says what to ask next.",
+   "what": "Check a Taiwan supplier by tax ID or name, see where a product is made, list new factories and new exporters, compare a price per kilo, work out the EU carbon cost. Says what to ask next.",
    "type": "MCP server over stdio, or one call at a time from the command line",
    "needs": "Node 18 or newer, no packages. Reads the public data above",
    "price": "free",
@@ -84,9 +84,25 @@
     "find_company",
     "where_is_it_made",
     "new_factories",
-    "new_exporters"
+    "new_exporters",
+    "check_price",
+    "eu_carbon_cost"
    ],
    "for_people": "https://binchang2026.github.io/taiwan-factory-check/"
+  },
+  {
+   "name": "find-waste",
+   "what": "Give a log of any process: case, step, start, end. Get where time is lost, the bottleneck, what is done again, and what to fix first.",
+   "type": "MCP server over stdio, or one call at a time from the command line",
+   "needs": "Node 18 or newer, no packages, no network",
+   "price": "free",
+   "file": "https://binchang2026.github.io/agent/find-waste.js",
+   "schema": "https://binchang2026.github.io/agent/tools.json",
+   "readme": "https://binchang2026.github.io/agent/README.md",
+   "tools": [
+    "find_waste"
+   ],
+   "for_people": "https://binchang2026.github.io/"
   }
  ],
  "not_here": "No owner names, phone numbers or street addresses. Not legal or customs advice.",
