@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><title>影片牆 Video Wall</title><link rel="canonical" href="https://binchang2026.github.io/video-wall/"><meta property="og:title" content="影片牆 Video Wall"><meta property="og:description" content="21 個頻道、5 種性質的短片，一個畫面同時播。21 Shorts on one screen."><meta property="og:type" content="website"><meta property="og:url" content="https://binchang2026.github.io/video-wall/"><meta property="og:image" content="https://binchang2026.github.io/video-wall/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="21 個 YouTube 頻道照性質分 5 類，同一個畫面一起播。21 Shorts in 5 categories, playing at once.">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="common.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="common.css?v=1227b">
 <style>
 #wall{position:fixed;inset:max(3px,env(safe-area-inset-top)) max(3px,env(safe-area-inset-right)) max(3px,env(safe-area-inset-bottom)) max(3px,env(safe-area-inset-left))}
 .t,#ti,#inf{position:absolute;left:0;top:0;transition:left .5s,top .5s,width .5s,height .5s,opacity .3s;transition-timing-function:cubic-bezier(.3,.8,.3,1)}
@@ -33,7 +33,7 @@
 @media(max-height:500px) and (orientation:landscape){#nu{display:none}#gr{gap:4px}#gr button{min-height:34px;padding:0 6px;font-size:13px}#gr button i{display:none}}
 </style></head><body>
 <main id="wall"><section id="ti"><h1>影片牆</h1><p id="nu"></p><div id="gr" role="group" aria-label="分類"></div><div class="r" id="fr"></div><a class="all" href="track.html#p1-1">Top 3 →</a><small class="by">Bin Chang</small></section><section id="inf" aria-live="polite"></section></main>
-<script src="data.js"></script><script src="common.js"></script>
+<script src="data.js?v=1227b"></script><script src="common.js?v=1227b"></script>
 <script>{
 const wall=$('#wall'),L=GROUPS.flatMap((g,i)=>CH.filter(c=>c.g===i)),N=L.length,clip=c=>c.v.find(v=>v[0]===c.w)||c.v[0];let sel=-1,F=-1;
 const shown=()=>L.map((c,i)=>i).filter(i=>F<0||L[i].g===F);
