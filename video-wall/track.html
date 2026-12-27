@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>21 頻道 Top 3｜影片牆 Video Wall</title><link rel="canonical" href="https://binchang2026.github.io/video-wall/track.html"><meta property="og:title" content="21 頻道 Top 3"><meta property="og:description" content="21 個頻道各自最多人看的三支短片。"><meta property="og:type" content="website"><meta property="og:url" content="https://binchang2026.github.io/video-wall/track.html"><meta property="og:image" content="https://binchang2026.github.io/video-wall/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="21 個頻道各自觀看最高的三支短片。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="common.css">
+<style>
+.app{gap:8px}
+.hd{flex:none;display:grid;grid-template-columns:1fr 2fr;gap:8px 18px}
+.goal{display:flex;align-items:center;gap:12px}.goal svg{width:clamp(44px,13vh,120px);flex:none}.goal b{display:block;font:900 clamp(22px,5vh,48px)/1 Inter;letter-spacing:-.03em}.goal .bk{font-weight:700;color:var(--gold);display:inline-block;padding:4px 8px 4px 0}.goal span{color:var(--mut);font-size:13px}
+.map{position:relative;padding-top:22px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.map::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;border-radius:9px;background:linear-gradient(#ddd,#777)}
+#mv{position:absolute;top:5px;left:0;width:30px;margin-left:-15px;height:20px;transition:transform .45s cubic-bezier(.5,0,.3,1)}
+.st{display:flex;flex-direction:column;gap:4px;border-radius:12px;padding:4px;background:#ffffff0d}.st.on{background:color-mix(in srgb,var(--c) 24%,transparent)}
+.st>a{display:flex;align-items:center;justify-content:center;font-weight:900;border-radius:9px;background:var(--c);color:#14110a;padding:5px 2px;font-size:clamp(13px,2vh,17px);white-space:nowrap}
+.sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.sub a{display:flex;align-items:center;gap:5px;height:clamp(24px,3.8vh,36px);padding:0 6px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;color:var(--ink)}.sub .ic{width:16px;height:16px;color:var(--c)}
+.sub a.on{background:var(--c);color:#14110a;box-shadow:0 0 14px var(--c)}.sub a.on .ic{color:inherit}
+.wk{flex:1;min-height:0;position:relative;display:flex;gap:clamp(12px,3vw,48px);padding:clamp(8px,2vh,22px);border-radius:20px;background:radial-gradient(120% 120% at 0 0,color-mix(in srgb,var(--c) 38%,#0b0a08),#15110a 62%)}
+.wk.zoom{position:fixed;inset:0;z-index:9;border-radius:0}
+.pv{flex:none;height:100%;display:flex}
+.rt{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.nm{display:flex;align-items:center;gap:8px;font:900 clamp(16px,4vh,38px)/1.15 'Noto Sans TC',Inter;padding-right:58px;min-height:48px}.nm .ic{color:var(--c)}
+.bars{display:flex;flex-direction:column;gap:clamp(4px,1.4vh,16px);flex:1;justify-content:center}
+.bar{display:block;width:100%;text-align:left;border-radius:12px;padding:clamp(3px,1vh,12px) 8px;border:2px solid transparent}.bar.on{border-color:var(--c);background:#0006}
+.bar .ln{display:flex;align-items:center;gap:8px}.bar i{display:block;height:clamp(10px,3vh,30px);border-radius:6px;background:var(--c);min-width:4px}.bar b{font:900 clamp(15px,3.2vh,32px)/1 Inter}
+.bar p{font-size:clamp(12px,1.9vh,18px);line-height:1.3;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kp{display:flex;gap:clamp(10px,3vw,44px);align-items:end}.kp div{font-size:12px;color:var(--mut)}.kp b{white-space:nowrap;display:block;font:900 clamp(17px,4.4vh,44px)/1.05 Inter;color:var(--ink);letter-spacing:-.03em}
+#fs{position:absolute;right:12px;top:12px;z-index:2;height:40px;min-width:40px}
+.ft{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;position:relative}
+.ft .bx{height:40px;min-width:44px}
+.dr{display:flex;gap:6px}.dr button{padding:8px 12px;border-radius:10px;background:#ffffff14;font-weight:700;font-size:13px;white-space:nowrap}.dr button[aria-expanded=true]{background:var(--gold);color:#14110a}
+#pop{position:absolute;left:0;right:0;bottom:100%;z-index:8;background:#fff6df;color:#1b1509;border-radius:16px;padding:16px 18px;font-size:15px;font-weight:500}
+#pop[hidden]{display:none}
+@media(orientation:portrait){.hd{grid-template-columns:1fr}.goal{justify-content:flex-start}.goal svg{width:44px}.goal b{font-size:22px;display:inline}.sub{grid-template-columns:1fr}.sub a{padding:0 5px;height:25px;gap:4px}.pv{height:auto;width:46%;align-items:center}.pv .cover{height:auto;width:100%}.wk{gap:10px}.kp{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}.nm{font-size:16px;padding-right:46px;min-height:44px;line-height:1.15}.nm .ic{display:none}.bar{padding:4px 6px}.bar p{display:none}.bar.on p{display:block}.sub a{font-size:12px;padding:0 3px;gap:3px;letter-spacing:-.02em}.sub .ic{width:14px;height:14px}.st{padding:3px}.kp b{font-size:16px}.st>a{font-size:13px}}
+@media(orientation:landscape) and (max-height:500px){.app{display:grid;grid-template:minmax(0,1fr) auto/31% minmax(0,1fr);gap:6px 10px}.hd{grid-row:1/3;grid-template:auto minmax(0,1fr)/1fr;gap:4px}.goal svg{width:36px}.goal b{font-size:19px;display:inline}.goal div{line-height:1.2}.goal span{display:none}
+.map{grid-template:repeat(5,minmax(0,1fr))/1fr;padding:0 0 0 12px}.map::before{width:6px;height:auto;top:0;bottom:0;right:auto}#mv{display:none}
+.st{display:grid;grid-template-columns:58px 1fr;align-items:center}.sub{grid-template-columns:repeat(5,1fr)}.sub a{justify-content:center;padding:0;height:32px}.sub span{display:none}.st>a{height:32px;padding:0;font-size:12px}
+.nm{min-height:36px;font-size:16px}.bar{padding:2px 8px}.bar p{display:none}.bar.on p{display:block}.wk{padding:8px 10px}#fs{top:8px;right:10px;height:34px;min-width:34px}.ft{padding:4px 8px}.ft .bx{height:34px}}
+@media(orientation:portrait) and (max-width:380px){.bar.on p{display:-webkit-box;-webkit-line-clamp:3}.kp{gap:2px 8px}.kp b{font-size:14px}.bars{gap:2px}.rt{gap:2px}.nm{min-height:36px;font-size:15px}}
+</style></head><body><div class="app">
+<header class="hd"><div class="goal" id="goal"></div><nav class="map" id="map" aria-label="頻道"></nav></header>
+<main class="wk" id="wk"></main>
+<footer class="ft" id="ft"></footer></div>
+<script src="data.js"></script><script src="common.js"></script>
+<script>{
+const all=GROUPS.flatMap((g,i)=>CH.filter(c=>c.g===i)),best=Math.max(...CH.map(c=>c.v[0][1]));
+$('#goal').innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#e9bd5a"/><path d="M39 29l34 21-34 21z" fill="#14110a"/></svg><div><a class="bk" href="index.html">← 影片牆</a><b>${num(best)}</b> <span>最高單支觀看・Bin Chang</span></div>`;
+$('#map').innerHTML=GROUPS.map((g,i)=>`<div class="st" style="--c:${g[2]}"><a href="#p${i+1}-1">${g[0]}</a><div class="sub">${CH.filter(c=>c.g===i).map(c=>`<a href="#${c.id}" data-id="${c.id}" title="${esc(c.n)}" aria-label="${esc(c.n)}">${icon(c.i)}<span>${esc(c.s)}</span></a>`).join('')}</div></div>`).join('')+`<svg id="mv" viewBox="0 0 30 20" fill="none" stroke="#e8e8e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 0v6M15 6L5 11l3 8M15 6l10 5-3 8"/><circle cx="15" cy="6" r="3.5" fill="#e9bd5a" stroke="none"/></svg>`;
+const DR=[['1 排法','每個頻道只看觀看數，最高的三支由上到下排。'],['2 日期','觀看數是 YouTube 公開數字，'+DATE+' 09:40 抓取。'],['3 百分比','「最紅占比」＝最高那支的觀看 ÷ 這個頻道全部影片的觀看。']];
+$('#ft').innerHTML=BTN('PV','上一個頻道','button','pv')+`<div class="dr">${DR.map((d,i)=>`<button type="button" data-d="${i}" aria-expanded="false">${d[0]}</button>`).join('')}</div>${TAG()}`+BTN('NX','下一個頻道','button','nx')+'<div id="pop" hidden></div>';
+let cur=0,k=0;const wk=$('#wk');
+function pick(n){k=n;const c=all[cur];wk.querySelector('.pv').innerHTML=cover(c,c.v[k]);wk.querySelectorAll('.bar').forEach((b,i)=>{b.classList.toggle('on',i===k);b.setAttribute('aria-pressed',i===k)})}
+function draw(){const c=all[cur],m=c.v[0][1]||1;wk.style.setProperty('--c',c.col);
+ wk.innerHTML=`<div class="pv"></div><div class="rt"><h1 class="nm">${icon(c.i)}<span>${esc(c.n)}</span></h1><div class="bars">${c.v.map((v,i)=>`<button type="button" class="bar" data-k="${i}"><span class="ln"><i style="width:${v[1]/m*72}%"></i><b>${num(v[1])}</b></span><p>${esc(v[4])}</p></button>`).join('')}</div><div class="kp"><div><b>${num(c.t)}</b>總觀看</div><div><b>${c.c}</b>影片</div><div><b>${c.t?Math.round(c.v[0][1]/c.t*100):0}%</b>最紅占比</div><div><a href="https://www.youtube.com/@${c.h}" target="_blank" rel="noopener" aria-label="YouTube 頻道"><b>YT ↗</b>頻道</a></div></div></div>`+BTN(wk.classList.contains('zoom')?'SH':'FS',wk.classList.contains('zoom')?'縮小':'放大','button','fs');
+ $('#fs').onclick=()=>zoom(!wk.classList.contains('zoom'));pick(0);
+ document.querySelectorAll('.sub a').forEach(a=>{const on=a.dataset.id===c.id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ document.querySelectorAll('.st').forEach((s,i)=>s.classList.toggle('on',i===c.g));place()}
+function place(){const s=document.querySelector('.st.on');if(s)$('#mv').style.transform=`translateX(${s.offsetLeft+s.offsetWidth/2}px)`}
+function zoom(on){wk.classList.toggle('zoom',on);try{on?document.documentElement.requestFullscreen?.().catch(()=>{}):document.fullscreenElement&&document.exitFullscreen()}catch(e){}
+ const b=$('#fs');b.setAttribute('aria-label',on?'縮小':'放大');b.querySelector('path').setAttribute('d',BI[on?'SH':'FS'])}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&wk.classList.contains('zoom'))zoom(false)});
+const go=d=>location.hash=all[(cur+d+all.length)%all.length].id;
+function route(){const i=all.findIndex(c=>'#'+c.id===location.hash);cur=i<0?0:i;drawer(-1);draw()}
+function drawer(n){const p=$('#pop'),bs=document.querySelectorAll('.dr button'),same=n<0||bs[n].getAttribute('aria-expanded')==='true';bs.forEach((b,i)=>b.setAttribute('aria-expanded',!same&&i===n));p.hidden=same;if(!same)p.textContent=DR[n][1]}
+wk.addEventListener('click',e=>{const b=e.target.closest('.bar');if(b)pick(+b.dataset.k)});
+$('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);$('.dr').onclick=e=>{const b=e.target.closest('button');if(b)drawer(+b.dataset.d)};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='Escape'){drawer(-1);if(wk.classList.contains('zoom'))zoom(false)}});
+addEventListener('hashchange',route);new ResizeObserver(place).observe($('#map'));route();
+}</script></body></html>
