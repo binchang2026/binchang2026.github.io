@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><title>影片牆 Video Wall</title><link rel="canonical" href="https://binchang2026.github.io/video-wall/"><meta property="og:title" content="影片牆 Video Wall"><meta property="og:description" content="21 個頻道最多人看的短片，一個畫面同時播。21 Shorts on one screen."><meta property="og:type" content="website"><meta property="og:url" content="https://binchang2026.github.io/video-wall/"><meta property="og:image" content="https://binchang2026.github.io/video-wall/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="21 個 YouTube 頻道觀看最高的短片，同一個畫面一起播。21 top Shorts playing at once on one screen.">
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>影片牆 Video Wall</title><link rel="canonical" href="https://binchang2026.github.io/video-wall/"><meta property="og:title" content="影片牆 Video Wall"><meta property="og:description" content="21 個頻道、5 種性質的短片，一個畫面同時播。21 Shorts on one screen."><meta property="og:type" content="website"><meta property="og:url" content="https://binchang2026.github.io/video-wall/"><meta property="og:image" content="https://binchang2026.github.io/video-wall/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="21 個 YouTube 頻道照性質分 5 類，同一個畫面一起播。21 Shorts in 5 categories, playing at once.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="common.css">
 <style>
 #wall{position:fixed;inset:max(3px,env(safe-area-inset-top)) max(3px,env(safe-area-inset-right)) max(3px,env(safe-area-inset-bottom)) max(3px,env(safe-area-inset-left))}
@@ -11,8 +11,9 @@
 .t iframe{position:absolute;left:50%;top:50%;width:360px;height:640px;border:0;margin:-320px 0 0 -180px;transform:scale(var(--k,1));opacity:0;transition:opacity .4s;pointer-events:none}.t.live iframe{opacity:1}
 .t button{position:absolute;inset:0;width:100%;z-index:2;border-radius:6px;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 60%,transparent)}.t button:hover,.t button:focus-visible{box-shadow:inset 0 0 0 4px var(--c);outline:0}
 .t.on button{box-shadow:inset 0 0 0 4px var(--c)}
-.t b{position:absolute;left:4px;bottom:4px;z-index:1;display:flex;align-items:center;gap:4px;padding:3px 7px 3px 5px;border-radius:99px;background:var(--c);color:#14110a;font:900 clamp(12px,11cqw,30px)/1.1 Inter;letter-spacing:-.03em}
-@container(max-width:68px){.t b .ic{display:none}.t b{padding:3px 5px}}
+.t b{position:absolute;left:4px;bottom:4px;z-index:1;display:flex;align-items:center;gap:4px;max-width:calc(100% - 8px);padding:3px 7px 3px 5px;border-radius:99px;background:var(--c);color:#14110a;font:900 clamp(11px,11cqw,19px)/1.25 Inter,'Noto Sans TC'}.t b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.t.off{opacity:0;visibility:hidden}
+@container(max-width:96px){.t b .ic{display:none}.t b{padding:3px 6px}}
+#gr{display:flex;flex-direction:column;gap:6px}#gr button{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:clamp(30px,6vh,46px);padding:0 9px;border-radius:10px;background:#14110a;color:var(--c);font:900 clamp(13px,12.5cqw,18px)/1.1 'Noto Sans TC';white-space:nowrap}#gr button i{font:700 .85em Inter;opacity:.8}#gr button[aria-pressed=true]{background:var(--c);color:#14110a;box-shadow:0 0 0 3px #14110a}
 #ti{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(5px,1vh,14px);border-radius:6px;background:linear-gradient(160deg,#f7d98a,#c9962c);color:#14110a;container-type:size}
 #ti h1{font:900 clamp(15px,21cqw,60px)/1.02 'Noto Sans TC'}#ti p{font:900 clamp(13px,15cqw,40px)/1.05 Inter;letter-spacing:-.03em}#ti p small{display:block;font-size:.62em;font-weight:700;letter-spacing:0}
 #ti .r{display:flex;align-items:center;justify-content:center;padding:6px 0}#ti .bx{height:40px;min-width:40px}#ti .bx>span{padding:0 8px}
@@ -20,48 +21,47 @@
 #ti .by{font-size:12px;font-weight:500;white-space:nowrap}@media(orientation:portrait),(max-height:500px){#ti .by{display:none}}#ti a.all{font-weight:900;font-size:clamp(12px,10cqw,20px);white-space:nowrap;padding:4px 0}
 #inf{display:flex;flex-direction:column;justify-content:center;gap:clamp(6px,2.2vh,22px);padding:4px clamp(8px,1.4vw,22px);opacity:0;visibility:hidden;color:var(--ink)}
 .sel #inf{opacity:1;visibility:visible}.sel #ti{opacity:0;visibility:hidden}
-#inf .who{font-weight:900;color:var(--c);display:flex;gap:6px;align-items:center;line-height:1.2}#inf .n{font:900 clamp(34px,min(12vh,6vw),104px)/.95 Inter;letter-spacing:-.05em}
+#inf .who{font-weight:900;color:var(--c);display:flex;gap:6px;align-items:center;line-height:1.2}#inf .cat{align-self:flex-start;padding:4px 12px;border-radius:99px;background:var(--c);color:#14110a;font-weight:900;font-size:clamp(13px,2.2vh,18px)}#inf .vw{font-size:13px;color:#c9bd9d}
 #inf p{font-weight:700;font-size:clamp(13px,2.4vh,22px);line-height:1.35}
 #inf .go{display:flex;flex-wrap:wrap;gap:12px;padding:6px 0}#inf .go a{padding:9px 12px;border-radius:12px;border:2px solid var(--c);font-weight:700;white-space:nowrap}
 #inf .nv{display:flex;gap:18px;padding:6px 8px}#inf .bx{height:42px;min-width:42px}
 @media(max-height:500px) and (orientation:landscape){#ti .bx{height:32px;min-width:34px}#ti .r{padding:2px 0}#ti .code{display:none}#ti h1{font-size:17px}#inf .bx{height:36px;min-width:36px}#inf .bx>span{padding:0 7px}#inf .nv{gap:14px;padding:4px 6px}#inf .go{gap:6px;padding:0}#inf .go a{padding:5px 8px;font-size:13px}#inf p{font-size:12px}}
-@media(orientation:portrait){#ti{flex-direction:row;align-items:center;gap:8px;padding:0 10px}#ti h1{font-size:20px;white-space:nowrap}#ti p,#ti p small{font-size:14px;display:inline;margin-left:4px;white-space:nowrap}#ti a.all{font-size:14px}#ti .bx{height:32px;min-width:34px}#ti .bx>span{padding:0 6px}#ti .r{padding:0 4px;gap:8px}#inf .nv{gap:12px;padding:4px 5px}#inf .bx{height:38px;min-width:36px}#inf .bx>span{padding:0 7px}#inf .go{gap:8px}#inf .go a{padding:7px 10px;font-size:13px}#inf .n{font-size:clamp(34px,12vw,90px)}}
+@media(orientation:portrait){#ti{flex-direction:row;align-items:center;gap:8px;padding:0 10px}#ti h1{font-size:20px;white-space:nowrap}#ti p,#ti p small{font-size:14px;display:inline;margin-left:4px;white-space:nowrap}#ti a.all{font-size:14px}#ti .bx{height:32px;min-width:34px}#ti .bx>span{padding:0 6px}#ti .r{padding:0 4px;gap:8px}#inf .nv{gap:12px;padding:4px 5px}#inf .bx{height:38px;min-width:36px}#inf .bx>span{padding:0 7px}#inf .go{gap:8px}#inf .go a{padding:7px 10px;font-size:13px}}
 @media(orientation:portrait) and (max-width:380px){#inf{gap:6px}#inf p{font-size:13px}#inf .nv{gap:10px}#inf .bx{min-width:34px}}
 @media(orientation:landscape){#ti h1 a{display:block;line-height:1.1}}
+@media(orientation:portrait){#ti{flex-wrap:wrap;row-gap:4px;padding:5px 8px;align-content:space-between}#ti h1{flex:1}#gr{order:9;width:100%;flex-direction:row;gap:5px}#gr button{flex:1;justify-content:center;min-height:38px;padding:0 2px;font-size:13px}#gr button i{display:none}}
+@media(max-height:500px) and (orientation:landscape){#nu{display:none}#gr{gap:4px}#gr button{min-height:34px;padding:0 6px;font-size:13px}#gr button i{display:none}}
 </style></head><body>
-<main id="wall"><section id="ti"><h1>最紅一支</h1><p id="nu"></p><div class="r" id="fr"></div><a class="all" href="track.html#p1-1">Top 3 →</a><small class="by">Bin Chang</small></section><section id="inf" aria-live="polite"></section></main>
+<main id="wall"><section id="ti"><h1>影片牆</h1><p id="nu"></p><div id="gr" role="group" aria-label="分類"></div><div class="r" id="fr"></div><a class="all" href="track.html#p1-1">Top 3 →</a><small class="by">Bin Chang</small></section><section id="inf" aria-live="polite"></section></main>
 <script src="data.js"></script><script src="common.js"></script>
 <script>{
-const wall=$('#wall'),L=[...CH].sort((a,b)=>b.v[0][1]-a.v[0][1]),N=L.length;let sel=-1;
-$('#nu').innerHTML=`${N} ▶<small>${num(CH.reduce((a,c)=>a+c.t,0))} 觀看</small>`;
+const wall=$('#wall'),L=GROUPS.flatMap((g,i)=>CH.filter(c=>c.g===i)),N=L.length,clip=c=>c.v.find(v=>v[0]===c.w)||c.v[0];let sel=-1,F=-1;
+const shown=()=>L.map((c,i)=>i).filter(i=>F<0||L[i].g===F);
+$('#nu').textContent=N+' ▶';
+$('#gr').innerHTML=GROUPS.map((g,i)=>`<button type="button" data-g="${i}" aria-pressed="false" style="--c:${g[2]}">${g[0]}<i>${CH.filter(c=>c.g===i).length}</i></button>`).join('');
 $('#fr').innerHTML=BTN('FS','全螢幕','button','fs')+TAG();
-wall.insertAdjacentHTML('beforeend',L.map((c,i)=>`<div class="t" data-i="${i}" style="--c:${c.col};--dl:${-(i*.77%3.6).toFixed(2)}s"><div class="p" style="background-image:url(${LIVE?`https://i.ytimg.com/vi/${c.v[0][0]}/oar2.jpg);background-size:cover;animation:none`:`f/${c.v[0][0]}.jpg)`}"></div><b>${icon(c.i)}${num(c.v[0][1])}</b><button type="button" aria-label="${esc(c.n)} ${c.v[0][1]} 次觀看"></button></div>`).join(''));
+wall.insertAdjacentHTML('beforeend',L.map((c,i)=>{const id=clip(c)[0];return `<div class="t" data-i="${i}" style="--c:${c.col};--dl:${-(i*.77%3.6).toFixed(2)}s"><div class="p" style="background-image:url(${LIVE?`https://i.ytimg.com/vi/${id}/oar2.jpg);background-size:cover;animation:none`:`f/${id}.jpg)`}"></div><b>${icon(c.i)}<span>${esc(c.k)}</span></b><button type="button" aria-label="${esc(c.n)}，${GROUPS[c.g][0]}"></button></div>`}).join(''));
 const T=[...wall.querySelectorAll('.t')];
-// 找最合適的格子：n 個單格＋b 個 2×2 大格，剛好填滿、每格最接近 9:16
-function plan(n,W,H,big,title){let best=null;for(let b=0;b<=(big?6:0);b++)for(let c=1;c<=n+3*b;c++){const tot=n+3*b;if(tot%c)continue;const r=tot/c;if(b&&(c<3||r<2))continue;const a=(W/c)/(H/r)/(9/16),s=Math.abs(Math.log(a))+b*.035-(b===1?.02:0);if(best&&s>=best.s)continue;
-  const g=[...Array(r)].map(()=>Array(c).fill(0)),B=[];for(let q=0;q<b;q++){let m=null;for(let y=0;y<r-1;y++)for(let x=0;x<c-1;x++){if(g[y][x]||g[y][x+1]||g[y+1][x]||g[y+1][x+1])continue;if(title&&x===0&&y===0)continue;const d=B.length?Math.min(...B.map(p=>Math.hypot((p[0]-x)*W/c,(p[1]-y)*H/r))):-Math.hypot(x+1-c*.35,y+1-r/2);if(!m||d>m[2])m=[x,y,d]}if(!m)break;B.push(m);for(const[i,j]of[[0,0],[1,0],[0,1],[1,1]])g[m[1]+j][m[0]+i]=1}
-  if(B.length<b)continue;const one=[];g.forEach((w,y)=>w.forEach((v,x)=>v||one.push([x,y])));best={s,c,r,cells:[...B.map(p=>[p[0],p[1],2]),...one.map(p=>[p[0],p[1],1])]}}
- const o=best.cells.map(([x,y,k])=>[x*W/best.c,y*H/best.r,k*W/best.c,k*H/best.r]);o.s=best.s;return o}
+// 照分類順序一列一列排，每格一樣重要；挑最接近 9:16 的列數，多的格子平均分到前幾列
+function plan(n,W,H){let best=null;for(let r=1;r<=n;r++){const q=Math.floor(n/r),x=n%r;let s=0;for(let y=0;y<r;y++){const k=q+(y<x?1:0);s+=k*Math.abs(Math.log(W/k/(H/r)/(9/16)))}if(best&&s>=best.s)continue;const o=[];for(let y=0;y<r;y++){const k=q+(y<x?1:0);for(let i=0;i<k;i++)o.push([i*W/k,y*H/r,W/k,H/r])}best={s,o}}return best?best.o:[]}
 function put(e,x,y,w,h,g=3){e.style.left=x+g/2+'px';e.style.top=y+g/2+'px';e.style.width=w-g+'px';e.style.height=h-g+'px';e.style.setProperty('--k',Math.max((w-g)/360,(h-g)/640).toFixed(3))}
-function lay(){const W=wall.clientWidth,H=wall.clientHeight;wall.classList.toggle('sel',sel>=0);
- if(sel<0&&H>W){put($('#ti'),0,0,W,50);plan(N,W,H-50,true).forEach((q,i)=>put(T[i],q[0],q[1]+50,q[2],q[3]));return}
- const sw=H<500?96:Math.round(W*.11);
- if(sel<0){const p=plan(N,W-sw,H,true);if(H<500||p.s<plan(N+1,W,H,true,true).s){put($('#ti'),0,0,sw,H);p.forEach((q,i)=>put(T[i],q[0]+sw,q[1],q[2],q[3]));return}}
- if(sel<0){const p=plan(N+1,W,H,true,true),k=p.findIndex(q=>q[0]===0&&q[1]===0),ti=p.splice(k,1)[0];put($('#ti'),...ti);T.forEach((e,i)=>put(e,...p[i]));return}
- const port=H>W,h=port?H*.6:H,w=port?Math.min(h*9/16,W*.54):h*9/16;put(T[sel],0,0,w,h);
+function lay(){const W=wall.clientWidth,H=wall.clientHeight,port=H>W,V=shown();wall.classList.toggle('sel',sel>=0);T.forEach((e,i)=>e.classList.toggle('off',!V.includes(i)));
+ if(sel<0){const a=port?0:H<500?104:Math.max(128,Math.round(W*.115)),t=port?92:0;put($('#ti'),0,0,port?W:a,port?t:H);plan(V.length,W-a,H-t).forEach((q,j)=>put(T[V[j]],q[0]+a,q[1]+t,q[2],q[3]));return}
+ const O=V.filter(i=>i!==sel),h=port?H*.6:H,w=port?Math.min(h*9/16,W*.54):h*9/16;put(T[sel],0,0,w,h);
  const iw=port?W-w:Math.max(172,Math.min(300,W*.2));put($('#inf'),w,0,iw,h);
- const p=port?plan(N-1,W,H-h,true):plan(N-1,W-w-iw,H,true);let j=0;T.forEach((e,i)=>{if(i===sel)return;const q=p[j++];port?put(e,q[0],q[1]+h,q[2],q[3]):put(e,q[0]+w+iw,q[1],q[2],q[3])})}
+ (port?plan(O.length,W,H-h):plan(O.length,W-w-iw,H)).forEach((q,j)=>put(T[O[j]],q[0]+(port?0:w+iw),q[1]+(port?h:0),q[2],q[3]))}
 // YouTube 播放器：靜音同時播，選中的那支才開聲音
 const say=(i,func,args=[])=>T[i].querySelector('iframe')?.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),'*');
-if(LIVE){L.forEach((c,i)=>setTimeout(()=>{const id=c.v[0][0],f=document.createElement('iframe');f.title=c.n;f.tabIndex=-1;f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&disablekb=1&enablejsapi=1&origin=${location.origin}`;f.onload=()=>f.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}','*');T[i].querySelector('.p').after(f)},i*180));
+if(LIVE){L.forEach((c,i)=>setTimeout(()=>{const id=clip(c)[0],f=document.createElement('iframe');f.title=c.n;f.tabIndex=-1;f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&disablekb=1&enablejsapi=1&origin=${location.origin}`;f.onload=()=>f.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}','*');T[i].querySelector('.p').after(f)},i*180));
  addEventListener('message',e=>{if(!e.origin.endsWith('youtube-nocookie.com'))return;try{const d=JSON.parse(e.data),s=d.info?.playerState??(d.event==='onStateChange'?d.info:null);if(s===1)T.find(t=>t.querySelector('iframe')?.contentWindow===e.source)?.classList.add('live')}catch(x){}})}
 function pick(i){if(sel>=0){say(sel,'mute');T[sel].classList.remove('on')}sel=i===sel?-1:i;
- if(sel>=0){const c=L[sel],v=c.v[0];T[sel].classList.add('on');say(sel,'seekTo',[0,true]);say(sel,'unMute');say(sel,'playVideo');
-  $('#inf').style.setProperty('--c',c.col);$('#inf').innerHTML=`<div class="who">${icon(c.i)}<span>${esc(c.n)}</span></div><div class="n">${num(v[1])}</div><p>${esc(v[4])}</p><div class="go"><a href="${yt(v)}" target="_blank" rel="noopener">▶ YouTube</a><a href="track.html#${c.id}">Top ${c.v.length} →</a></div><div class="nv">${BTN('PV','上一支','button','pv')}${BTN('CL','回到全部','button','cl')}${BTN('NX','下一支','button','nx')}</div>`;
-  $('#cl').onclick=()=>pick(sel);$('#pv').onclick=()=>pick((sel+N-1)%N);$('#nx').onclick=()=>pick((sel+1)%N)}
+ if(sel>=0){const c=L[sel],v=clip(c);T[sel].classList.add('on');say(sel,'seekTo',[0,true]);say(sel,'unMute');say(sel,'playVideo');
+  $('#inf').style.setProperty('--c',c.col);$('#inf').innerHTML=`<div class="who">${icon(c.i)}<span>${esc(c.n)}</span></div><div class="cat">${GROUPS[c.g][0]}</div><p>${esc(v[4])}</p><div class="go"><a href="${yt(v)}" target="_blank" rel="noopener">▶ YouTube</a><a href="track.html#${c.id}">Top ${c.v.length} →</a></div><div class="nv">${BTN('PV','上一支','button','pv')}${BTN('CL','回到全部','button','cl')}${BTN('NX','下一支','button','nx')}</div>`;
+  $('#cl').onclick=()=>pick(sel);$('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1)}
  lay()}
-wall.addEventListener('click',e=>{const t=e.target.closest('.t');if(t)pick(+t.dataset.i)});
+const step=d=>{const V=shown(),k=V.indexOf(sel);if(V.length>1)pick(V[k<0?(d>0?0:V.length-1):(k+d+V.length)%V.length])};
+wall.addEventListener('click',e=>{const g=e.target.closest('#gr button');if(g){F=F===+g.dataset.g?-1:+g.dataset.g;document.querySelectorAll('#gr button').forEach((b,i)=>b.setAttribute('aria-pressed',i===F));lay();return}const t=e.target.closest('.t');if(t)pick(+t.dataset.i)});
 $('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&sel>=0)pick(sel);if(e.key==='ArrowRight')pick((sel+1)%N);if(e.key==='ArrowLeft')pick((sel+N-1+(sel<0))%N)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sel>=0)pick(sel);if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 new ResizeObserver(lay).observe(wall);lay();
 }</script></body></html>
