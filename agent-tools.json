@@ -1,0 +1,96 @@
+{
+ "name": "Factory data and tools for AI agents",
+ "publisher": {
+  "name": "Bin Chang",
+  "url": "https://opsprooflab.github.io/author.html",
+  "who": "Industrial engineer, about ten years in factories in Taiwan, China and Southeast Asia"
+ },
+ "updated": "2026-12-27",
+ "how_to_use": "Pick a data set by its \"answers\", GET its \"start\" address and read \"read_this_first\" before you report a result. To have the checks done for you, use a tool package.",
+ "data": [
+  {
+   "name": "Taiwan registered factories",
+   "what": "Every factory in operation in Taiwan, by company tax ID, by product and by city.",
+   "answers": [
+    "Does this Taiwan supplier have a registered factory?",
+    "What is it registered to make, and since when?",
+    "Where in Taiwan is this product made?"
+   ],
+   "start": "https://binchang2026.github.io/taiwan-factory-check/api/v1/index.json",
+   "openapi": "https://binchang2026.github.io/taiwan-factory-check/api/v1/openapi.json",
+   "format": "JSON over HTTPS GET, no key, open to browsers (CORS)",
+   "price": "free",
+   "refreshed": "weekly",
+   "license": {
+    "name": "Open Government Data License, version 1.0 (Taiwan)",
+    "url": "https://data.gov.tw/license",
+    "resale": "allowed, name the source"
+   },
+   "for_people": "https://binchang2026.github.io/taiwan-factory-check/taiwan-factory-api.html"
+  },
+  {
+   "name": "Newly registered factories in Taiwan",
+   "what": "Every factory registered in the last 12 full months, with date, city, industry and products.",
+   "answers": [
+    "Who opened a factory in Taiwan last month?",
+    "Which new factories in Taichung work with metal?"
+   ],
+   "start": "https://binchang2026.github.io/new-factory-radar/api/v1/index.json",
+   "openapi": "https://binchang2026.github.io/new-factory-radar/api/v1/openapi.json",
+   "format": "JSON over HTTPS GET, no key, open to browsers (CORS)",
+   "price": "free",
+   "refreshed": "daily check, one new month at a time",
+   "license": {
+    "name": "Open Government Data License, version 1.0 (Taiwan)",
+    "url": "https://data.gov.tw/license",
+    "resale": "allowed, name the source"
+   },
+   "for_people": "https://binchang2026.github.io/new-factory-radar/"
+  },
+  {
+   "name": "Export per Kilo",
+   "what": "What the EU pays per kilo for 44 product groups from Taiwan, China and six other countries. EU carbon cost with default values. US duty rule for Taiwan.",
+   "answers": [
+    "Is this quote per kilo normal?",
+    "How much more does Taiwan cost than China?",
+    "What does CBAM add to a tonne of screws from Taiwan?"
+   ],
+   "start": "https://binchang2026.github.io/export-per-kilo/api/v1/index.json",
+   "openapi": "https://binchang2026.github.io/export-per-kilo/api/v1/openapi.json",
+   "format": "JSON over HTTPS GET, no key, open to browsers (CORS)",
+   "price": "free",
+   "refreshed": "daily check, one new month at a time",
+   "license": {
+    "name": "Eurostat reuse policy",
+    "url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+    "resale": "allowed, name the source"
+   },
+   "for_people": "https://binchang2026.github.io/export-per-kilo/en/"
+  }
+ ],
+ "packages": [
+  {
+   "name": "taiwan-factory",
+   "what": "Check a Taiwan supplier by tax ID or name, see where a product is made, list new factories. Says what to ask next.",
+   "type": "MCP server over stdio, or one call at a time from the command line",
+   "needs": "Node 18 or newer, no packages. Reads the public data above",
+   "price": "free",
+   "file": "https://binchang2026.github.io/taiwan-factory-check/agent/taiwan-factory.js",
+   "schema": "https://binchang2026.github.io/taiwan-factory-check/agent/tools.json",
+   "readme": "https://binchang2026.github.io/taiwan-factory-check/agent/README.md",
+   "tools": [
+    "check_supplier",
+    "find_company",
+    "where_is_it_made",
+    "new_factories"
+   ],
+   "for_people": "https://binchang2026.github.io/taiwan-factory-check/"
+  }
+ ],
+ "not_here": "No owner names, phone numbers or street addresses. Not legal or customs advice.",
+ "when_a_person_is_needed": {
+  "what": "Walk through a factory in Taiwan, look at the line, check a supplier on site",
+  "where": "https://binchang2026.github.io/taiwan-factory-check/"
+ },
+ "something_wrong_or_missing": "Leave a message on any page at https://binchang2026.github.io/"
+}

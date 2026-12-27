@@ -2,7 +2,7 @@
 """主網址根目錄的入口站：python3 build.py 產生 index.html、zh.html、tools.html、zh-tools.html、robots.txt、sitemap.xml、llms.txt。
 robots.txt 只有放在主網址根目錄才有效，所以七個站的網站地圖都在這裡報給搜尋引擎。頁面清單在 pages.py。"""
 import datetime, hashlib, html, json, os
-import pages
+import agents, pages
 cards = __import__('cards') if os.path.exists('cards.py') else None   # 刷卡頁：cards.py 和 src/card.* 放進來才會產生
 U = pages.U; N = json.load(open('src/names.json', encoding='utf-8')); E = lambda s: html.escape(str(s), quote=True)
 DAY = os.environ.get('DAY') or (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).strftime('%Y-%m-%d')
@@ -99,5 +99,5 @@ if __name__ == '__main__':
     import pagesfeed; print('pages.xml', pagesfeed.make('.', U, 'Bin Chang factory tools: main pages'))
     W(KEY + '.txt', KEY); W('.nojekyll', '')
     W('icon.svg', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -14 148 148"><rect x="-14" y="-14" width="148" height="148" rx="26" fill="#F6B800"/><path d="{ICON["check"][0]}" fill="#14110A"/><circle cx="50" cy="48" r="25" fill="#fff"/></svg>')
-    W('llms.txt', '# Free factory tools by Bin Chang\n\n> Free web tools and open-data pages about factories: Taiwan supplier checks, export prices per kilo, shop-floor calculators, newly registered factories, old database files, payout matching. English and Traditional Chinese.\n\n' + '\n'.join(f'- [{T["e"]["k"][k][0]}]({U}{LISTS["e"][k][0]}): {T["e"]["k"][k][2]}' for k in LISTS['e']) + (f'\n- [Card fees as a share of profit]({U}{cards.EN}): how much card fees take for every $100 of net profit, and what a lower rate is worth a year. Chinese: {U}{cards.ZH}' if cards else '') + f'\n\nEvery page: {U}tools.html (English), {U}zh-tools.html (Chinese)\n')
+    W('llms.txt', '# Free factory tools by Bin Chang\n\n> Free web tools and open-data pages about factories: Taiwan supplier checks, export prices per kilo, shop-floor calculators, newly registered factories, old database files, payout matching. English and Traditional Chinese.\n\n' + (agents.make(DAY) and agents.llms()) + '\n'.join(f'- [{T["e"]["k"][k][0]}]({U}{LISTS["e"][k][0]}): {T["e"]["k"][k][2]}' for k in LISTS['e']) + (f'\n- [Card fees as a share of profit]({U}{cards.EN}): how much card fees take for every $100 of net profit, and what a lower rate is worth a year. Chinese: {U}{cards.ZH}' if cards else '') + f'\n\nEvery page: {U}tools.html (English), {U}zh-tools.html (Chinese)\n')
     print('pages', {l: sum(len(v[1]) for v in LISTS[l].values()) for l in 'ez'}, [os.path.getsize(f) for f in ('index.html', 'zh.html', 'tools.html', 'zh-tools.html')])

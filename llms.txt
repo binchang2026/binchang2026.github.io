@@ -2,6 +2,16 @@
 
 > Free web tools and open-data pages about factories: Taiwan supplier checks, export prices per kilo, shop-floor calculators, newly registered factories, old database files, payout matching. English and Traditional Chinese.
 
+## For AI agents: start here
+
+- [All data and tools in one JSON file](https://binchang2026.github.io/agent-tools.json): free, no key
+- [Taiwan registered factories, JSON](https://binchang2026.github.io/taiwan-factory-check/api/v1/index.json): Every factory in operation in Taiwan, by company tax ID, by product and by city.
+- [Newly registered factories in Taiwan, JSON](https://binchang2026.github.io/new-factory-radar/api/v1/index.json): Every factory registered in the last 12 full months, with date, city, industry and products.
+- [Export per Kilo, JSON](https://binchang2026.github.io/export-per-kilo/api/v1/index.json): What the EU pays per kilo for 44 product groups from Taiwan, China and six other countries. EU carbon cost with default values. US duty rule for Taiwan.
+- [taiwan-factory, tool package](https://binchang2026.github.io/taiwan-factory-check/agent/README.md): Check a Taiwan supplier by tax ID or name, see where a product is made, list new factories. Says what to ask next.
+
+## Pages for people
+
 - [Factory Check](https://binchang2026.github.io/taiwan-factory-check/): Type a Taiwan tax ID or a company name and see if it is a registered factory, and what it makes.
 - [Export per Kilo](https://binchang2026.github.io/export-per-kilo/en/): Euros per kilo in the EU, Taiwan next to China, month by month.
 - [Factory Abacus](https://binchang2026.github.io/factory-abacus/en/): Slide in your numbers. The answer moves as you go.
