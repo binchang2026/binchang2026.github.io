@@ -1,9 +1,31 @@
-# 入口站（主網址根目錄）
-https://binchang2026.github.io/ ・ 中文 https://binchang2026.github.io/zh.html
+# Free factory tools by Bin Chang
 
-七個免費工具站的總入口：一塊形跡板，點工具就過去，也可以打字找。`robots.txt` 只有放在主網址根目錄才有效，七個站的網站地圖在這裡一次報給搜尋引擎。
+Seven free sites for people who buy from, run or sell to factories. No login, no ads. **[Open the board](https://binchang2026.github.io/)** · **[中文](https://binchang2026.github.io/zh.html)** · **[Every page](https://binchang2026.github.io/tools.html)**
 
-- 加新頁：`pages.py` 加一行，跑 `python3 build.py`，把產生的檔一起上傳。
-- 上線方式：Settings → Pages → Deploy from a branch → main / (root)。
+- [Taiwan Factory Check](https://binchang2026.github.io/taiwan-factory-check/): is your supplier a real factory?
+- [Export per Kilo](https://binchang2026.github.io/export-per-kilo/en/): what Taiwan goods sell for in Europe, per kilo
+- [Factory Abacus](https://binchang2026.github.io/factory-abacus/en/): takt, OEE, line balance, quotes, Excel templates
+- [New Factory Radar](https://binchang2026.github.io/new-factory-radar/): who just opened a factory in Taiwan (in Chinese)
+- [Sheet vs Floor](https://binchang2026.github.io/sheet-vs-floor/): why the plan and the floor differ
+- [Open Old Files](https://binchang2026.github.io/open-old-files/): DBF, Access and Paradox files in your browser
+- [Payout Match](https://binchang2026.github.io/work-samples/payout-match.html): orders you were never paid for
 
-Bin Chang
+## Questions owners ask
+- [Price a machined part](https://binchang2026.github.io/factory-abacus/en/quote-price.html)
+- [Is a factory visit worth it?](https://binchang2026.github.io/taiwan-factory-check/factory-inspection-cost.html)
+- [Buy another machine?](https://binchang2026.github.io/factory-abacus/en/buy-another-machine.html)
+- [CBAM cost of screws](https://binchang2026.github.io/export-per-kilo/en/cbam-default-values.html)
+- [What the factory loses](https://binchang2026.github.io/factory-abacus/en/factory-loss.html)
+- [Card fees vs profit](https://binchang2026.github.io/card-fees-vs-profit.html)
+- [NT dollar and price](https://binchang2026.github.io/export-per-kilo/en/taiwan-dollar-price.html)
+
+## 老闆在算
+- [加工報價怎麼算](https://binchang2026.github.io/factory-abacus/quote-price.html)
+- [要不要再買機台](https://binchang2026.github.io/factory-abacus/buy-another-machine.html)
+- [一年漏掉多少錢](https://binchang2026.github.io/factory-abacus/factory-loss.html)
+- [加班還是請人](https://binchang2026.github.io/factory-abacus/overtime-or-hire.html)
+- [特定工廠年費](https://binchang2026.github.io/new-factory-radar/special-factory.html)
+- [匯率動了讓幾 %](https://binchang2026.github.io/export-per-kilo/taiwan-dollar-price.html)
+- [刷卡費佔淨利多少](https://binchang2026.github.io/zh-card-fees-vs-profit.html)
+
+[Bin Chang](https://opsprooflab.github.io/author.html), about ten years in factories in Taiwan, China and Southeast Asia.

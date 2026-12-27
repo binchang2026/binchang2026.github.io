@@ -9,5 +9,6 @@
 - [Sheet vs Floor](https://binchang2026.github.io/sheet-vs-floor/): Simulates the line, so you see what the spreadsheet leaves out.
 - [Open Old Files](https://binchang2026.github.io/open-old-files/): Opens in your browser. The file is never uploaded.
 - [Payout Match](https://binchang2026.github.io/work-samples/payout-match.html): Drop in orders and payouts. It lists what is missing.
+- [Card fees as a share of profit](https://binchang2026.github.io/card-fees-vs-profit.html): how much card fees take for every $100 of net profit, and what a lower rate is worth a year. Chinese: https://binchang2026.github.io/zh-card-fees-vs-profit.html
 
 Every page: https://binchang2026.github.io/tools.html (English), https://binchang2026.github.io/zh-tools.html (Chinese)

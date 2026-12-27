@@ -9,3 +9,8 @@ Sitemap: https://binchang2026.github.io/new-factory-radar/sitemap.xml
 Sitemap: https://binchang2026.github.io/sheet-vs-floor/sitemap.xml
 Sitemap: https://binchang2026.github.io/open-old-files/sitemap.xml
 Sitemap: https://binchang2026.github.io/work-samples/sitemap.xml
+Sitemap: https://binchang2026.github.io/pages.xml
+Sitemap: https://binchang2026.github.io/taiwan-factory-check/pages.xml
+Sitemap: https://binchang2026.github.io/export-per-kilo/pages.xml
+Sitemap: https://binchang2026.github.io/factory-abacus/pages.xml
+Sitemap: https://binchang2026.github.io/new-factory-radar/pages.xml
