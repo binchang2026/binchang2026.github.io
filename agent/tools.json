@@ -1,0 +1,290 @@
+{
+ "name": "find-waste",
+ "version": "1.0.0",
+ "website": "https://binchang2026.github.io/",
+ "run": {
+  "mcp": "node find-waste.js",
+  "one_call": "node find-waste.js --call <tool> '<json>'",
+  "needs": "Node 18 or newer, no packages, no network"
+ },
+ "tools": [
+  {
+   "name": "find_waste",
+   "title": "Find the waste in a process log",
+   "description": "Give a log of any process: which case, which step, start, end. Returns where time goes, the bottleneck, what is done again, what fails, which steps are uneven, and what to fix first with an estimate. Works for any trade: support tickets, CI pipelines, agent runs, order handling, a production line.",
+   "limits": "It sees only what is in the log and says what it cannot see. An estimate is an upper guess to choose where to look, not a promise. Waiting is time inside a case when no step is running.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "csv": {
+      "type": "string",
+      "description": "CSV text with a header. Columns: case, step, start, end. Optional: who, ok (1 or 0), gap (what the time before this step was, if it was not waiting). Times like 2026-12-27 11:36",
+      "minLength": 20,
+      "maxLength": 3000000
+     },
+     "repeats_are_normal": {
+      "type": "boolean",
+      "description": "true for a loop such as shifts or a daily routine, where the same step comes back by design"
+     }
+    },
+    "required": [
+     "csv"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "cases": {
+      "type": "integer"
+     },
+     "events": {
+      "type": "integer"
+     },
+     "common_paths": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "path": {
+         "type": "string"
+        },
+        "cases": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "path",
+        "cases"
+       ]
+      }
+     },
+     "time": {
+      "type": "object",
+      "properties": {
+       "working_minutes": {
+        "type": "number"
+       },
+       "waiting_minutes": {
+        "type": "number"
+       },
+       "waiting_percent": {
+        "type": "number"
+       },
+       "other_gaps": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "kind": {
+           "type": "string"
+          },
+          "minutes": {
+           "type": "number"
+          },
+          "percent": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "kind",
+          "minutes",
+          "percent"
+         ]
+        }
+       },
+       "median_minutes_start_to_end": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "working_minutes",
+       "waiting_minutes",
+       "waiting_percent",
+       "other_gaps",
+       "median_minutes_start_to_end"
+      ]
+     },
+     "bottleneck": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "properties": {
+       "step": {
+        "type": "string"
+       },
+       "minutes_waited_in_front": {
+        "type": "number"
+       },
+       "waits": {
+        "type": "integer"
+       }
+      }
+     },
+     "done_again": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "step": {
+         "type": "string"
+        },
+        "times": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "step",
+        "times"
+       ]
+      }
+     },
+     "uneven_steps": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "step": {
+         "type": "string"
+        },
+        "spread": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "step",
+        "spread"
+       ]
+      }
+     },
+     "waste": {
+      "type": "object",
+      "properties": {
+       "waiting": {
+        "type": "object",
+        "properties": {
+         "minutes": {
+          "type": "number"
+         },
+         "percent": {
+          "type": "number"
+         }
+        },
+        "required": [
+         "minutes",
+         "percent"
+        ]
+       },
+       "done_again": {
+        "type": "object",
+        "properties": {
+         "minutes": {
+          "type": "number"
+         },
+         "percent": {
+          "type": "number"
+         }
+        },
+        "required": [
+         "minutes",
+         "percent"
+        ]
+       },
+       "failed": {
+        "type": "object",
+        "properties": {
+         "minutes": {
+          "type": "number"
+         },
+         "percent": {
+          "type": "number"
+         }
+        },
+        "required": [
+         "minutes",
+         "percent"
+        ]
+       },
+       "not_visible_in_this_log": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "required": [
+       "waiting",
+       "done_again",
+       "failed",
+       "not_visible_in_this_log"
+      ]
+     },
+     "fix_first": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "what": {
+         "type": "string"
+        },
+        "may_save_minutes": {
+         "type": "number"
+        },
+        "basis": {
+         "type": "string"
+        },
+        "check": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "what",
+        "may_save_minutes",
+        "basis",
+        "check"
+       ]
+      }
+     },
+     "rows_left_out": {
+      "type": "integer"
+     },
+     "left_out_examples": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "row": {
+         "type": "integer"
+        },
+        "why": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "row",
+        "why"
+       ]
+      }
+     }
+    },
+    "required": [
+     "cases",
+     "events",
+     "common_paths",
+     "time",
+     "bottleneck",
+     "done_again",
+     "uneven_steps",
+     "waste",
+     "fix_first",
+     "rows_left_out",
+     "left_out_examples"
+    ]
+   },
+   "example_input": {
+    "csv": "case,step,start,end,ok\nT1,read,2027-01-04 09:00,2027-01-04 09:10,1\nT1,approve,2027-01-04 11:10,2027-01-04 11:15,1\nT2,read,2027-01-04 09:10,2027-01-04 09:25,1\nT2,approve,2027-01-04 11:15,2027-01-04 11:20,0\nT2,approve,2027-01-04 13:00,2027-01-04 13:05,1\n"
+   }
+  }
+ ]
+}
