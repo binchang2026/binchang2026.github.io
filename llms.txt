@@ -10,6 +10,14 @@
 - [Export per Kilo, JSON](https://binchang2026.github.io/export-per-kilo/api/v1/index.json): What the EU pays per kilo for 44 product groups from Taiwan, China and six other countries. EU carbon cost with default values. US duty rule for Taiwan.
 - [taiwan-factory, tool package](https://binchang2026.github.io/taiwan-factory-check/agent/README.md): Check a Taiwan supplier by tax ID or name, see where a product is made, list new factories and new exporters, compare a price per kilo, work out the EU carbon cost. Says what to ask next.
 - [find-waste, tool package](https://binchang2026.github.io/agent/README.md): Give a log of any process: case, step, start, end. Get where time is lost, the bottleneck, what is done again, and what to fix first.
+- [factory-calc, tool package](https://binchang2026.github.io/sheet-vs-floor/agent/README.md): Factory floor calculators: takt and people, line balance, changeover order, batch lead time, safety stock, promise date, shift roster, mould cooling, picking route, bar cutting, time study, OEE.
+- [old-files, tool package](https://binchang2026.github.io/open-old-files/agent/README.md): Opens dBase, FoxPro, Clipper, Paradox and Access files, converts to CSV, fixes garbled text.
+- [money-check, tool package](https://binchang2026.github.io/work-samples/agent/README.md): Three-way invoice match, one payment to invoices, shop payouts, does a table add up.
+- [flow-check, tool package](https://binchang2026.github.io/work-samples/agent/flow-check/README.md): Give a CSV export of orders, claims, tickets or repairs. Get where the days go, what was done again, the slowest cases, and whether a change helped.
+- [run-check, tool package](https://binchang2026.github.io/work-samples/agent/run-check/README.md): Where an AI agent run or CI pipeline lost time, and whether a change helped. Reads Claude Code sessions, OpenTelemetry traces and GitHub Actions runs.
+- [call-check, tool package](https://binchang2026.github.io/work-samples/agent/call-check/README.md): Why a browser video or voice call dropped, how long it was really silent, and what to look at first. Reads a webrtc-internals dump.
+- [chip-check, tool package](https://binchang2026.github.io/work-samples/agent/chip-check/README.md): Where an open-source chip build spent its time and which work changed nothing. Reads Yosys, OpenROAD and LibreLane logs.
+- [pay-days, tool package](https://binchang2026.github.io/work-samples/agent/pay-days/README.md): Why supplier invoices are paid late, UK payment practices figures, and what another payment run would change.
 
 ## Pages for people
 

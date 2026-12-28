@@ -5,8 +5,16 @@
   "url": "https://opsprooflab.github.io/author.html",
   "who": "Industrial engineer, about ten years in factories in Taiwan, China and Southeast Asia"
  },
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "how_to_use": "Pick a data set by its \"answers\", GET its \"start\" address and read \"read_this_first\" before you report a result. To have the checks done for you, use a tool package.",
+ "rules": {
+  "price": "Everything listed here is free. No account, no key.",
+  "how_often": "We set no limit of our own. The files sit on GitHub Pages, which has its own limits, so keep a copy instead of asking for the same file again. Data changes daily or weekly at most: see \"refreshed\".",
+  "resale": "Data: allowed under the license named on each data set, if you name the source. Tool packages: free to use, (c) Bin Chang; ask before you sell or change them.",
+  "no_promise": "No uptime promise and no warranty. If an answer matters, check it with the official source named in the data.",
+  "if_it_is_wrong": "Leave a message on any page and say which address and which value. For an official register the fix may have to be made at the source.",
+  "privacy": "Data files are plain downloads. Tool packages run on the caller's own computer."
+ },
  "data": [
   {
    "name": "Taiwan registered factories",
@@ -76,6 +84,7 @@
    "type": "MCP server over stdio, or one call at a time from the command line",
    "needs": "Node 18 or newer, no packages. Reads the public data above",
    "price": "free",
+   "registry_name": "io.github.binchang2026/taiwan-factory",
    "file": "https://binchang2026.github.io/taiwan-factory-check/agent/taiwan-factory.js",
    "schema": "https://binchang2026.github.io/taiwan-factory-check/agent/tools.json",
    "readme": "https://binchang2026.github.io/taiwan-factory-check/agent/README.md",
@@ -103,6 +112,158 @@
     "find_waste"
    ],
    "for_people": "https://binchang2026.github.io/"
+  },
+  {
+   "name": "factory-calc",
+   "what": "Factory floor calculators: takt and people, line balance, changeover order, batch lead time, safety stock, promise date, shift roster, mould cooling, picking route, bar cutting, time study, OEE.",
+   "type": "MCP server over stdio, or one call at a time from the command line",
+   "needs": "Node 18 or newer, no packages, no network",
+   "price": "free",
+   "version": "1.4.1",
+   "registry_name": "io.github.binchang2026/factory-calc",
+   "file": "https://binchang2026.github.io/sheet-vs-floor/agent/factory-calc.js",
+   "schema": "https://binchang2026.github.io/sheet-vs-floor/agent/tools.json",
+   "readme": "https://binchang2026.github.io/sheet-vs-floor/agent/README.md",
+   "tools": [
+    "takt_and_people",
+    "line_balance",
+    "changeover_order",
+    "batch_lead_time",
+    "safety_stock",
+    "promise_date",
+    "shift_roster",
+    "injection_cooling_time",
+    "picking_route",
+    "bar_cutting",
+    "time_study",
+    "oee"
+   ],
+   "for_people": "https://binchang2026.github.io/sheet-vs-floor/manufacturing-mcp-server.html"
+  },
+  {
+   "name": "old-files",
+   "what": "Opens dBase, FoxPro, Clipper, Paradox and Access files, converts to CSV, fixes garbled text.",
+   "type": "MCP server over stdio, or one call at a time from the command line",
+   "needs": "Node 18 or newer, no packages, no network",
+   "price": "free",
+   "version": "1.0.8",
+   "registry_name": "io.github.binchang2026/old-files",
+   "file": "https://binchang2026.github.io/open-old-files/agent/old-files.js",
+   "schema": "https://binchang2026.github.io/open-old-files/agent/tools.json",
+   "readme": "https://binchang2026.github.io/open-old-files/agent/README.md",
+   "tools": [
+    "list_tables",
+    "read_rows",
+    "convert_to_csv",
+    "fix_text_encoding"
+   ],
+   "for_people": "https://binchang2026.github.io/open-old-files/"
+  },
+  {
+   "name": "money-check",
+   "what": "Three-way invoice match, one payment to invoices, shop payouts, does a table add up.",
+   "type": "MCP server over stdio, or one call at a time from the command line",
+   "needs": "Node 18 or newer, no packages, no network",
+   "price": "free",
+   "version": "1.1.4",
+   "registry_name": "io.github.binchang2026/money-check",
+   "file": "https://binchang2026.github.io/work-samples/agent/money-check.js",
+   "schema": "https://binchang2026.github.io/work-samples/agent/tools.json",
+   "readme": "https://binchang2026.github.io/work-samples/agent/README.md",
+   "tools": [
+    "check_supplier_invoices",
+    "check_invoice_files",
+    "check_table_totals",
+    "match_payment_to_invoices",
+    "match_payouts_to_orders"
+   ],
+   "for_people": "https://binchang2026.github.io/work-samples/"
+  },
+  {
+   "name": "flow-check",
+   "what": "Give a CSV export of orders, claims, tickets or repairs. Get where the days go, what was done again, the slowest cases, and whether a change helped.",
+   "type": "MCP server over stdio, or one call at a time from the command line",
+   "needs": "Node 18 or newer, no packages, no network",
+   "price": "free",
+   "version": "1.1.2",
+   "registry_name": "io.github.binchang2026/flow-check",
+   "file": "https://binchang2026.github.io/work-samples/agent/flow-check/flow-check.js",
+   "schema": "https://binchang2026.github.io/work-samples/agent/flow-check/tools.json",
+   "readme": "https://binchang2026.github.io/work-samples/agent/flow-check/README.md",
+   "tools": [
+    "look_at_log",
+    "find_waiting",
+    "compare_periods"
+   ],
+   "for_people": "https://binchang2026.github.io/work-samples/"
+  },
+  {
+   "name": "run-check",
+   "what": "Where an AI agent run or CI pipeline lost time, and whether a change helped. Reads Claude Code sessions, OpenTelemetry traces and GitHub Actions runs.",
+   "type": "MCP server over stdio, or one call at a time from the command line",
+   "needs": "Node 18 or newer, no packages, no network",
+   "price": "free",
+   "version": "1.2.1",
+   "registry_name": "io.github.binchang2026/run-check",
+   "file": "https://binchang2026.github.io/work-samples/agent/run-check/run-check.js",
+   "schema": "https://binchang2026.github.io/work-samples/agent/run-check/tools.json",
+   "readme": "https://binchang2026.github.io/work-samples/agent/run-check/README.md",
+   "tools": [
+    "check_run",
+    "compare_runs"
+   ],
+   "for_people": "https://binchang2026.github.io/work-samples/"
+  },
+  {
+   "name": "call-check",
+   "what": "Why a browser video or voice call dropped, how long it was really silent, and what to look at first. Reads a webrtc-internals dump.",
+   "type": "MCP server over stdio, or one call at a time from the command line",
+   "needs": "Node 18 or newer, no packages, no network",
+   "price": "free",
+   "version": "1.0.1",
+   "registry_name": "io.github.binchang2026/call-check",
+   "file": "https://binchang2026.github.io/work-samples/agent/call-check/call-check.js",
+   "schema": "https://binchang2026.github.io/work-samples/agent/call-check/tools.json",
+   "readme": "https://binchang2026.github.io/work-samples/agent/call-check/README.md",
+   "tools": [
+    "check_call"
+   ],
+   "for_people": "https://binchang2026.github.io/work-samples/"
+  },
+  {
+   "name": "chip-check",
+   "what": "Where an open-source chip build spent its time and which work changed nothing. Reads Yosys, OpenROAD and LibreLane logs.",
+   "type": "MCP server over stdio, or one call at a time from the command line",
+   "needs": "Node 18 or newer, no packages, no network",
+   "price": "free",
+   "version": "1.0.0",
+   "registry_name": "io.github.binchang2026/chip-check",
+   "file": "https://binchang2026.github.io/work-samples/agent/chip-check/chip-check.js",
+   "schema": "https://binchang2026.github.io/work-samples/agent/chip-check/tools.json",
+   "readme": "https://binchang2026.github.io/work-samples/agent/chip-check/README.md",
+   "tools": [
+    "check_chip_run",
+    "compare_chip_runs"
+   ],
+   "for_people": "https://binchang2026.github.io/work-samples/"
+  },
+  {
+   "name": "pay-days",
+   "what": "Why supplier invoices are paid late, UK payment practices figures, and what another payment run would change.",
+   "type": "MCP server over stdio, or one call at a time from the command line",
+   "needs": "Node 18 or newer, no packages, no network",
+   "price": "free",
+   "version": "0.2.1",
+   "registry_name": "io.github.binchang2026/pay-days",
+   "file": "https://binchang2026.github.io/work-samples/agent/pay-days/pay-days.js",
+   "schema": "https://binchang2026.github.io/work-samples/agent/pay-days/tools.json",
+   "readme": "https://binchang2026.github.io/work-samples/agent/pay-days/README.md",
+   "tools": [
+    "late_payments_from_csv",
+    "payment_practices_report",
+    "check_payment_report"
+   ],
+   "for_people": "https://binchang2026.github.io/work-samples/"
   }
  ],
  "not_here": "No owner names, phone numbers or street addresses. Not legal or customs advice.",

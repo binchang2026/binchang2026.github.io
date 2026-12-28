@@ -66,6 +66,28 @@ def index(l):
     return out
 
 
+# 首頁的「說明」：每個工具回答什麼，用字寫清楚。Google 目前只收首頁，圖示和名字它看不懂
+ABT = {'e': ('About', 'Free tools for buying from Taiwan and running a factory', 'Close', {
+    'check': 'Is my Taiwan supplier a factory or a trading company? Type the 8-digit tax ID or the company name and see if a factory is registered, where, and for which products.',
+    'kilo': 'What do Taiwan goods cost per kilo, and what does China charge? EU import prices for 44 products, updated monthly.',
+    'abacus': 'Takt time, OEE, line balance, headcount, quote price, rush order fee. Slide in your numbers and see the formula.',
+    'radar': 'Which factories registered in Taiwan last month? By city and by trade, for people who sell machines, moving services and buildings. In Chinese.',
+    'floor': 'Paste orders, stopwatch readings or a cut list from Excel. Get the job order, the slowest station or the fewest bars to buy.',
+    'old': 'Open .dbf, .mdb, .accdb and Paradox .db files in the browser and save them to Excel. The file is not uploaded.',
+    'pay': 'Which orders were never paid out? Drop in the orders and the payout file, and it lists what is missing.'},
+    'Made by Bin Chang in Taiwan, about ten years in industrial engineering, quality and production. Free, no account.'),
+  'z': ('說明', '免費工具：查工廠、看行情、算工時、開舊檔', '關閉', {
+    'check': '這家台灣公司是工廠還是貿易商？打統編或公司名，看有沒有登記工廠、在哪、做什麼。頁面是英文，可以直接傳給國外客人。',
+    'kilo': '台灣貨賣到歐洲一公斤多少，中國賣多少？44 種產品，每個月更新。',
+    'abacus': '節拍、稼動率、平衡率、人力、加工報價、急單加價怎麼算？拉一拉就有答案，附公式。',
+    'radar': '上個月全台哪裡新開工廠？依縣市和行業查名單，給賣設備、跑物流、蓋廠房的人。',
+    'floor': '從 Excel 貼上工單、碼表讀數或切料單，排出先做哪張、找出最慢的一站、算最少買幾支料。',
+    'old': '.dbf、.mdb、.accdb、Paradox .db 打不開？在瀏覽器裡打開，存成 Excel，檔案不會上傳。',
+    'pay': '哪幾張訂單沒收到錢？把訂單和撥款檔放進來，少的那幾筆會列出來。'},
+    'Bin Chang 做的，在台灣、中國和東南亞的工廠做了約十年工業工程、品質和生產管理。免費，不用註冊。')}
+def about(l):
+    b, h, x, D, w = ABT[l]; t = T[l]
+    return f'<dialog id="ab" onclick="if(event.target===this)this.close()"><h2>{E(h)}</h2><ul>' + ''.join(f'<li><a href="{LISTS[l][k][0]}">{E(t["k"][k][0])}</a><p>{E(D[k])}</p></li>' for k in LISTS[l]) + f'</ul><p>{E(w)}</p><button type="button" onclick="this.parentNode.close()">{E(x)}</button></dialog>'
 def home(l):
     t = T[l]; o = T['z' if l == 'e' else 'e']; ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'WebSite', 'name': 'Bin Chang factory tools', 'url': U, 'author': ME}, {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': t['k'][k][0], 'url': U + LISTS[l][k][0]} for i, k in enumerate(LISTS[l])]}]}
     tiles = ''.join(f'<a class="t" href="{LISTS[l][k][0]}">{svg(k)}<div><b>{E(t["k"][k][0])}</b><span>{E(t["k"][k][1])}</span></div></a>' for k in LISTS[l]) + f'<button type="button" class="t" data-talk>{svg("ask")}<div><b>{E(t["ask"][0])}</b><span>{E(t["ask"][1])}</span></div></button>'
@@ -73,8 +95,8 @@ def home(l):
 <body><div class="pg home"><header class="hd"><h1>{E(t['h1'])}</h1><div class="fi"><label for="q">{E(t['find'])}</label><input id="q" type="search" autocomplete="off" placeholder="{E(t['ph'])}" aria-label="{E(t['find'])}"><div class="hit" id="hit" hidden></div></div></header>
 <nav class="own" aria-label="{E(t['own'])}"><b>{E(t['own'])}</b>{''.join(f'<a href="{u}">{E(n)}</a>' for u, n in pages.top(l))}</nav>
 <main class="bd">{tiles}</main>
-<footer class="ft"><div class="n">{''.join(f'<span><b>{a}</b>{b}</span>' for a, b in t['n'])}</div><a class="all" href="{t['tools']}">{E(t['all'])}</a><a class="ab" href="{AUTHOR}" rel="author noopener">{t['who']}</a><a href="{o['home'] or './'}" hreflang="{o['lang'][:7]}">{o['who'] and t['other']}</a></footer></div>
-''' + tail(l, index(l))
+<footer class="ft"><div class="n">{''.join(f'<span><b>{a}</b>{b}</span>' for a, b in t['n'])}</div><a class="all" href="{t['tools']}">{E(t['all'])}</a><button type="button" class="ai" onclick="document.getElementById('ab').showModal()">{ABT[l][0]}</button><a class="ab" href="{AUTHOR}" rel="author noopener">{t['who']}</a><a href="{o['home'] or './'}" hreflang="{o['lang'][:7]}">{o['who'] and t['other']}</a></footer></div>
+{about(l)}''' + tail(l, index(l))
 
 
 def tools(l):
