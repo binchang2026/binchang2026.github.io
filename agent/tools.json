@@ -1,6 +1,6 @@
 {
  "name": "find-waste",
- "version": "1.0.0",
+ "version": "1.1.0",
  "website": "https://binchang2026.github.io/",
  "run": {
   "mcp": "node find-waste.js",
@@ -18,7 +18,7 @@
     "properties": {
      "csv": {
       "type": "string",
-      "description": "CSV text with a header. Columns: case, step, start, end. Optional: who, ok (1 or 0), gap (what the time before this step was, if it was not waiting). Times like 2026-12-27 11:36",
+      "description": "CSV text with a header. Columns: case, step, start, end. Optional: who, ok (1 or 0), gap (what the time before this step was, if it was not waiting), key (what the step worked on, such as a file name or a fingerprint of the tool input: with a key, only the same step on the same key counts as done again; send it for agent runs, where one tool is called many times). Times like 2026-12-27 11:36",
       "minLength": 20,
       "maxLength": 3000000
      },
