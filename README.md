@@ -2,6 +2,8 @@
 
 Seven free sites for people who buy from, run or sell to factories. No login, no ads. **[Open the board](https://binchang2026.github.io/)** · **[中文](https://binchang2026.github.io/zh.html)** · **[Every page](https://binchang2026.github.io/tools.html)**
 
+A Taiwan supplier you are not sure about, a part to buy, or a number from your own floor? **[Ask Bin](https://binchang2026.github.io/#ask-gh)**. Free, no account. 中文：**[留話給 Bin](https://binchang2026.github.io/zh.html#ask-gh)**
+
 - [Taiwan Factory Check](https://binchang2026.github.io/taiwan-factory-check/): is your supplier a real factory?
 - [Export per Kilo](https://binchang2026.github.io/export-per-kilo/en/): what Taiwan goods sell for in Europe, per kilo
 - [Factory Abacus](https://binchang2026.github.io/factory-abacus/en/): takt, OEE, line balance, quotes, Excel templates

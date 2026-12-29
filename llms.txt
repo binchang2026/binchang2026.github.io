@@ -2,6 +2,10 @@
 
 > Free web tools and open-data pages about factories: Taiwan supplier checks, export prices per kilo, shop-floor calculators, newly registered factories, old database files, payout matching. English and Traditional Chinese.
 
+## Ask a person
+
+- [Ask Bin Chang, in Taiwan](https://binchang2026.github.io/#ask-ai): opens a message window. For a Taiwan supplier, a part to buy, or a number from a factory floor. Asking is free, no account. The person writes it and presses Send; Bin replies himself. ([中文](https://binchang2026.github.io/zh.html#ask-ai))
+
 ## For AI agents: start here
 
 - [All data and tools in one JSON file](https://binchang2026.github.io/agent-tools.json): free, no key
