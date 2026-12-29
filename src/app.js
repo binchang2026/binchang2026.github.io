@@ -33,6 +33,8 @@ f.addEventListener('submit',async v=>{v.preventDefault();if(hp.value)return shut
 hint(0);msg.hidden=true;go.disabled=true;go.textContent=T.bz;const b=new URLSearchParams({'entry.1282845691':'hub-'+X.l,'entry.247358043':N,'entry.3847731':C,'entry.930361812':location.pathname+(/^#[\w-]{1,20}$/.test(location.hash)?location.hash:'')}),A=new AbortController,tm=setTimeout(()=>A.abort(),15000);
 try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLSefnhy8OAuxWYs9EIIqsj6Qk1U4A0egaFuQIaAKckP57VCfiQ/formResponse',{method:'POST',mode:'no-cors',body:b,signal:A.signal});sent=need.value;need.value='';ss(C);msg.replaceChildren(T.ok,E('small',{textContent:T.to}),E('b',{textContent:C}));view(1)}catch{msg.textContent=T.er;msg.hidden=false;k.hidden=true;d.classList.add('z');cp.hidden=false;cp.textContent=T.cy}clearTimeout(tm);go.disabled=false;go.textContent=T.b})}back();const n=$('#tk-n');if(pre&&n&&!n.value)n.value=pre;d.showModal();if(pre)$('#tk-c')?.focus()};
 D.addEventListener('click',v=>{const a=v.target.closest('[data-talk]');if(a){v.preventDefault();talk(a.dataset.talk||'')}});
+/* 網址後面是 #ask（GitHub、llms.txt 連過來的）就直接打開留話；尾巴會跟著送出，看得出從哪來 */
+const ask=()=>{if(/^#ask(-[a-z]{1,12})?$/.test(location.hash)&&!(d&&d.open))talk('')};addEventListener('hashchange',ask);setTimeout(ask);
 /* 老闆在算：這個寬度放不下的先藏起來（連結還在網頁裡） */
 const own=$('.own');if(own){own.style.position='relative';const fx=()=>{const h=own.clientHeight;$$('a',own).forEach(x=>{x.style.visibility=x.offsetTop+x.offsetHeight>h+1?'hidden':''})};fx();addEventListener('resize',fx);document.fonts?.ready.then(fx)}
 /* 找 */
