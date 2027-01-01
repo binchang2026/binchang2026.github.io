@@ -17,7 +17,7 @@ const c=Math.min(st.c,st.t),sv=C.save(st.R,st.s,st.t,c,st.m),mr=C.more(sv,st.R,s
 const t=msg(F);$$('[data-ask]').forEach(e=>e.dataset.talk=t);const n=$('#tk-n');if(n&&n.value===last)n.value='';last=t}
 const set=(k,v)=>{st[k]=Math.min(lim[k][1],Math.max(lim[k][0],v));if(k==='P'||k==='R')ind=-1;draw()};
 for(const[i,k]of[['#s','s'],['#t','t'],['#c','c']])$(i).addEventListener('input',e=>set(k,+e.target.value));
-for(const[i,k]of[['#R','R'],['#P','P'],['#s1','s'],['#t1','t']])$(i).addEventListener('input',e=>{const v=C.num(e.target.value.replace('%',''));if(v!==null)set(k,v)});
+for(const[i,k]of[['#R','R'],['#P','P'],['#s1','s'],['#t1','t']])$(i).addEventListener('input',e=>{const v=k==='s'||k==='t'?C.pct(e.target.value,k):C.num(e.target.value);if(v!==null)set(k,v)});
 $('#F').addEventListener('input',e=>{const v=C.num(e.target.value);if(v!==null&&v>=0&&st.R*st.s>0){st.t=Math.min(100,C.rate(v,st.R,st.s));draw()}});
 $$('.in input[type=text]').forEach(e=>{e.addEventListener('focus',()=>setTimeout(()=>e.select(),0));e.addEventListener('blur',()=>setTimeout(draw,0));e.addEventListener('keydown',v=>{if(v.key==='Enter')e.blur()})});
 bars.forEach((b,i)=>b.addEventListener('click',()=>{st.P=st.R*X.ind[i][1]/100;ind=i;draw()}));
