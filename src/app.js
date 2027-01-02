@@ -1,9 +1,9 @@
 (()=>{const D=document,$=(s,r=D)=>r.querySelector(s),$$=(s,r=D)=>[...r.querySelectorAll(s)],X=window.TX,B=window.BASE||'';
 const E=(t,p={},...k)=>{const n=Object.assign(D.createElement(t),p);n.append(...k);return n};
 /* 留話：和四站同一張表單、同一套檢查（正本是四站的 src/static/talk.js，改要一起改），只用來回覆 */
-const e=X.l==='en',T=e?{t:'Tell Bin what you need',n:'What should I look at?',c:'How do I reply?',cp:'Email, or WhatsApp with country code',b:'Send',bz:'Sending…',k:'Only used to reply to you.',ok:'Sent. Bin reads every message himself.',to:'He will reply to',fx:'Wrong? Fix it',er:'It didn’t send. Your text is still here. Try again, or copy it.',cy:'Copy my text',cd:'Copied',x:'Close',f:'Rather order now? Bin on Fiverr',w:'Bin Chang, industrial engineer in Kaohsiung. 10+ years inside factories.',
+const e=X.l==='en',T=e?{t:'Tell Bin what you need',n:'What should I look at?',c:'How do I reply?',cp:'Email, or WhatsApp with country code',b:'Send',bz:'Sending…',k:'Free to ask. Only used to reply to you.',ok:'Sent. Bin reads every message himself.',to:'He will reply to',fx:'Wrong? Fix it',er:'It didn’t send. Your text is still here. Try again, or copy it.',cy:'Copy my text',cd:'Copied',x:'Close',f:'Rather order now? Bin on Fiverr',w:'Bin Chang, industrial engineer in Kaohsiung. 10+ years inside factories.',
 h:{fix:'Did you mean',use:'Yes, send it',mail:'This email looks incomplete. If it is right, press Send again.',cc:'Which country code? For example +49. If it is right, press Send again.',id:'How can Bin reach you? Add an email, or the app and number. Or press Send again.'}}
-:{t:'留話給 Bin',n:'想找什麼、卡在哪？',c:'怎麼回你？',cp:'信箱、LINE 或電話',b:'送出',bz:'送出中…',k:'只用來回覆你，不寄廣告。',ok:'收到了，Bin 會自己看。',to:'會回到這裡',fx:'打錯了？改一下',er:'沒送出去，你寫的字還在。再按一次，或先複製起來。',cy:'複製我寫的',cd:'複製好了',x:'關閉',f:'',w:'Bin Chang，在台灣、中國、東南亞的工廠約十年。',
+:{t:'留話給 Bin',n:'想找什麼、卡在哪？',c:'怎麼回你？',cp:'信箱、LINE 或電話',b:'送出',bz:'送出中…',k:'留話免費。只用來回覆你，不寄廣告。',ok:'收到了，Bin 會自己看。',to:'會回到這裡',fx:'打錯了？改一下',er:'沒送出去，你寫的字還在。再按一次，或先複製起來。',cy:'複製我寫的',cd:'複製好了',x:'關閉',f:'',w:'Bin Chang，在台灣、中國、東南亞的工廠約十年。',
 h:{fix:'是不是',use:'對，送出',mail:'信箱好像少打了。沒錯的話，再按一次送出。',cc:'號碼好像少了區碼或開頭的 0。沒錯的話，再按一次送出。',id:'這樣找不到你。留信箱、電話或 LINE ID；沒錯的話，再按一次送出。'}};
 /* 聯絡方式看起來找不到人就先問一次；只問不擋，再按一次照樣送 */
 const MD=['gmail.com','hotmail.com','outlook.com','yahoo.com','yahoo.com.tw','icloud.com'],MO=/^(ymail|mail|email|rocketmail|hotmail\.co\.[a-z]+)\.?(com)?$/,

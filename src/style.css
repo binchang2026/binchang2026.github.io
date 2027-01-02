@@ -51,6 +51,9 @@ h1{font-size:clamp(30px,3.7vw,60px);line-height:1.02;font-weight:900;letter-spac
 /* 橫拿但不到 700 寬（iPhone SE）：直拿的四列要改回兩列，不然圖示疊在一起 */
 @media (max-height:500px) and (min-width:600px) and (max-width:699px){.bd{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}.t{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;text-align:center;gap:3px}.t svg{height:100%}.t b{font-size:14.5px}.t span{display:none}.own{height:34px}.own a{height:34px}.ft{flex-wrap:nowrap}.ft .all{height:32px}.ft a,.ft button{min-height:32px}}
 @media (max-height:360px) and (min-width:600px){.t span{display:none}.t{grid-template-columns:86px minmax(0,1fr)}}
+/* 橫拿不到 700 寬：左邊那格從直拿繼承了橫排，字被擠成一個字一行；不到 600 寬（手機把字放大）以前整個目錄被壓扁 */
+@media (max-height:500px) and (orientation:landscape) and (max-width:699px){.z3{flex-direction:column;align-items:stretch}.z3 h2{font-size:16px;flex:none}}
+@media (max-height:500px) and (orientation:landscape) and (max-width:599px){.list.pg,.list{grid-template:"a b" auto "c d" minmax(0,1fr) "f f" auto/minmax(0,27fr) minmax(0,73fr);gap:5px}.z1 h1{display:none}.z2{padding:3px}.z2 a{min-height:34px;font-size:12px}.z2 svg{display:none}.z3{padding:8px}.z4{padding:5px;flex-direction:row;gap:5px}.pn{flex-direction:column;padding:0;gap:3px}.pn button{min-width:34px;height:30px}.ls a{font-size:12.5px;padding:1px 6px}.ft{flex-wrap:nowrap}.ft a,.ft button{min-height:28px}}
 @media (prefers-reduced-motion:reduce){.tp{transition:none}}
 .no body{height:auto;overflow:auto}.no .pg{height:auto}
 /* 留話 */
