@@ -92,7 +92,7 @@ ABT = {'e': ('About', 'Free tools for buying from Taiwan and running a factory',
     'Bin Chang 做的，在台灣、中國和東南亞的工廠做了約十年工業工程、品質和生產管理。免費，不用註冊。按「問 Bin」留一句話，免費，他自己回。')}
 # 說明的下半：老闆會打的那句話＋一句答案。Google 和 AI 搜尋目前只讀得到首頁（12/29 搜過），內頁的答案要在這裡先講一次。數字改了要跟著改：碳費看 cbam.json、dv.json，關稅看 tariff.json，年費看 fee.json
 ABQ = {'e': ('What owners ask', [
-    ('sheet-vs-floor/taiwan-lunar-new-year-2027-factory-closing.html', 'Will a Taiwan factory finish before Chinese New Year?', 'Factories close 4 to 10 February 2027 and reopen on the 11th, before China. Put in your order date: see if it is done in time, or how much can ship by 3 February.'),
+    ('sheet-vs-floor/taiwan-lunar-new-year-2027-factory-closing.html', 'Will a Taiwan factory finish before Chinese New Year?', 'Factories close 4 to 10 February 2027 and reopen on the 11th, before China. Put in your order date: see if it is done in time, or how much can ship by 3 February.', '2027-02-04T00:00+08:00', 'Factories are back on 11 February 2027. Put in your order date and the days it takes: see when a new order will be done.'),
     ('open-old-files/odoo-import.html', 'Odoo import made one sales order per line?', 'Drop in the CSV or Excel file. Each order comes back in one piece with all its products, ready for Odoo’s own import.'),
     ('taiwan-factory-check/supplier-bank-details-check.html', 'Supplier sent new bank details. Is it a scam?', 'Compare the account name, the bank’s country and the sender’s email letter by letter. Then call a number you had before that email.'),
     ('export-per-kilo/en/cbam-default-values.html', 'What does CBAM cost for bolts from Taiwan?', 'With EU default values: about €136 a tonne imported in 2026, €161 in 2027. The same bolts from China in 2026: about €468. Price of Q3 2026.'),
@@ -102,7 +102,7 @@ ABQ = {'e': ('What owners ask', [
     ('sheet-vs-floor/production-lead-time-calculator-shop-load.html', 'What delivery date can I promise?', 'Paste the orders already waiting. It gives the first day a new order can be done, days off left out.'),
     ('factory-abacus/en/demand-charge.html', 'What does one power peak cost?', 'Paste 12 monthly peaks. It shows what demand costs a year and what one spike costs.')]),
   'z': ('老闆會問的', [
-    ('sheet-vs-floor/zh/lunar-new-year-notice-2027.html', '過年放假通知怎麼寫？最後哪天收單？', '春節休假公告：填放假日期、做一張單要幾天，英文信和 LINE 就寫好。2027 年 2/4 到 2/10 放假，一張單做 10 個工作天，最晚 1/20 收單，過了那天信會自己改成「年前排滿」。'),
+    ('sheet-vs-floor/zh/lunar-new-year-notice-2027.html', '過年放假通知怎麼寫？最後哪天收單？', '春節休假公告：填放假日期、做一張單要幾天，英文信和 LINE 就寫好。2027 年 2/4 到 2/10 放假，一張單做 10 個工作天，最晚 1/20 收單，過了那天信會自己改成「年前排滿」。', '2027-02-04T00:00+08:00', '過年後 2/11 開工。填做一張單要幾天，開工通知的英文信和 LINE 就寫好，今天新下的單哪天出貨也算好。'),
     ('sheet-vs-floor/zh/year-end-bonus-2027-split-calculator.html', '年終獎金怎麼分才公平？公司多付多少？', '貼上名字、月薪、到職日、考核，每個人多少馬上分好。公司另外付補充保費，大約獎金的 2.11%。一次滿 90,501 元，要先扣 5%。'),
     ('sheet-vs-floor/zh/citd-2027-subsidy-calculator.html', '工廠開發新產品，CITD 補助出多少？', '一案最多 200 萬，不超過總經費一半，自己出的不能超過實收資本額。2027/1/22 下午 6 點截止。填資本額就算出來。', '2027-01-22T18:00+08:00', '一案最多 200 萬，不超過總經費一半。這一梯 1/22 截止了，下一梯等官方公告，可以先填資本額試算。'),
     ('sheet-vs-floor/zh/siir-2027-subsidy-calculator.html', '開店的 SIIR 補助，政府最多出多少？', '一般服務業最多 150 萬，運動服務 200 萬，要看實收資本額。2027/1/27 截止，第二梯還沒公告，錢用完可能不開。也看台北、台南、高雄等 18 縣市去年幾月收。', '2027-01-27T17:30+08:00', '第一梯 1/27 截止了，第二梯等官方公告。台北、台南、高雄等 18 縣市自己的補助，去年幾月收件都列出來。'),
@@ -120,7 +120,7 @@ ends = lambda z: f' data-e="{z[0]}" data-n="{E(z[1])}"' if z else ''
 ENDJS = '<script>document.querySelectorAll("[data-e]").forEach(e=>{if(Date.now()>=Date.parse(e.dataset.e))e.textContent=e.dataset.n})</script>'
 def about(l):
     b, h, x, D, w = ABT[l]; t = T[l]
-    return f'<dialog id="ab" onclick="if(event.target===this)this.close()"><h2>{E(h)}</h2><ul>' + ''.join(f'<li><a href="{LISTS[l][k][0]}">{E(t["k"][k][0])}</a><p>{E(D[k])}</p></li>' for k in LISTS[l]) + f'</ul><h2>{E(ABQ[l][0])}</h2><ul>' + ''.join(f'<li><a href="{u}">{E(q)}</a><p{ends(z)}>{E(a)}</p></li>' for u, q, a, *z in ABQ[l][1]) + f'</ul><p>{E(w)}</p><button type="button" onclick="this.parentNode.close()">{E(x)}</button></dialog>' + (ENDJS if l == 'z' else '')
+    return f'<dialog id="ab" onclick="if(event.target===this)this.close()"><h2>{E(h)}</h2><ul>' + ''.join(f'<li><a href="{LISTS[l][k][0]}">{E(t["k"][k][0])}</a><p>{E(D[k])}</p></li>' for k in LISTS[l]) + f'</ul><h2>{E(ABQ[l][0])}</h2><ul>' + ''.join(f'<li><a href="{u}">{E(q)}</a><p{ends(z)}>{E(a)}</p></li>' for u, q, a, *z in ABQ[l][1]) + f'</ul><p>{E(w)}</p><button type="button" onclick="this.parentNode.close()">{E(x)}</button></dialog>' + ENDJS
 def home(l):
     t = T[l]; o = T['z' if l == 'e' else 'e']; ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'WebSite', 'name': 'Bin Chang factory tools', 'url': U, 'author': ME}, {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': t['k'][k][0], 'url': U + LISTS[l][k][0]} for i, k in enumerate(LISTS[l])]}]}
     tiles = ''.join(f'<a class="t" href="{LISTS[l][k][0]}">{svg(k)}<div><b>{E(t["k"][k][0])}</b><span>{E(t["k"][k][1])}</span></div></a>' for k in LISTS[l]) + f'<button type="button" class="t" data-talk>{svg("ask")}<div><b>{E(t["ask"][0])}</b><span>{E(t["ask"][1])}</span></div></button>'
